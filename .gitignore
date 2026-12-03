@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+.pytest_cache/
+.ipynb_checkpoints/
+# temporary file written while simulated annealing evaluates a candidate
+results/**/candidate.json

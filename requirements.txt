@@ -1,0 +1,10 @@
+# Versions we tested with (Python 3.12). pandas is pinned to 3.0.2 because Windows Smart App Control
+# blocked a DLL in pandas 3.1.2 on one of our machines; newer versions are fine elsewhere.
+gymnasium==1.4.0
+numpy==2.5.5
+pandas==3.0.2
+matplotlib==3.11.2
+pytest==9.2.0
+ipykernel
+# installs the forked engine (SevenWonEnv) and our code (wonders) in editable mode
+-e .
