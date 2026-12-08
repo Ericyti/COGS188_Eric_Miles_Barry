@@ -1,5 +1,6 @@
 import numpy as np
 
+from SevenWonEnv.envs.hiddenInfo import InconsistentWorld
 from wonders.agents.base import Agent
 from wonders.agents.heuristic import HeuristicAgent
 
@@ -52,8 +53,12 @@ class MonteCarloAgent(Agent):
         return sim.results()[seat]["win_share"]
 
     def simulate(self, env, seat, option_index, n_options):
-        """One determinized playout after forcing `option_index` for `seat` this turn."""
-        sim = env.determinize(seat, self.rng)
+        """One determinized playout after forcing `option_index` for `seat` this turn (None if no sample could be
+        drawn that is consistent with what the seat has seen)."""
+        try:
+            sim = env.determinize(seat, self.rng)
+        except InconsistentWorld:
+            return None
         rollout = ROLLOUT_POLICIES[self.rollout](self.rng)
         forced = [False]
 
@@ -88,9 +93,14 @@ class MonteCarloAgent(Agent):
         counts = np.zeros(len(candidates))
         for i in range(max(self.n_sims, len(candidates))):
             c = i % len(candidates)
-            totals[c] += self.simulate(env, seat, candidates[c], len(options))
+            outcome = self.simulate(env, seat, candidates[c], len(options))
+            if outcome is None:
+                continue
+            totals[c] += outcome
             counts[c] += 1
-        means = totals / counts
+        if not counts.any():
+            return self.fallback.choose(env, seat, options, kind)
+        means = np.divide(totals, counts, out=np.full(len(candidates), -np.inf), where=counts > 0)
         best = np.flatnonzero(means >= means.max() - 1e-9)
         return int(candidates[int(self.rng.choice(list(best)))])
 

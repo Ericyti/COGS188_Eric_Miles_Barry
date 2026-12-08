@@ -5,7 +5,7 @@
     python scripts/run_experiments.py --dry-run           # print the commands without running them
 
 Stages (each step is one script call, so any result can be reproduced with the printed command):
-  tests      the test suite (rules, hidden-information sampler, world checks, metrics)
+  tests      the test suite (rules, hidden-information sampler, world checks, metrics, the engine's allTests)
   engine     seat fairness with random players on the fairness deals          -> results/engine/
   annealing  annealing settings grid on tuning deals, chosen on validation deals -> results/annealing/
   dev        smoke test, 3-player pilot with decision logs, Monte Carlo budget sweep on dev deals -> results/dev/
@@ -41,7 +41,7 @@ def frozen_mc(dry):
 
 def stage(name, dry=False):
     if name == "tests":
-        return [["-m", "pytest", "-q", "-p", "no:cacheprovider", "tests"]]
+        return [["-m", "pytest", "-q", "-p", "no:cacheprovider"]]
     if name == "engine":
         return [["scripts/check_fairness.py", "--players", *PLAYER_COUNTS, "--seeds", "3000",
                  "--out", "results/engine/fairness_random.csv"]]
@@ -60,7 +60,7 @@ def stage(name, dry=False):
             for b in BUDGETS
         ]
     if name == "freeze":
-        return [["scripts/freeze.py"]]
+        return [["scripts/freeze.py", "--force"]]
     if name == "final":
         mc = frozen_mc(dry)
         final = ["--seed-set", "eval", "--frozen", FROZEN]

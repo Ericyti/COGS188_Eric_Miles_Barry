@@ -16,11 +16,9 @@ PACKAGES = ("numpy", "pandas", "gymnasium", "pytest")
 
 
 def sha256_file(path):
-    h = hashlib.sha256()
-    with open(path, "rb") as f:
-        for block in iter(lambda: f.read(1 << 20), b""):
-            h.update(block)
-    return h.hexdigest()
+    """SHA-256 of a file's contents with line endings normalised to LF, so a checkout's line-ending setting
+    (the same normalisation ``source_hash`` applies) does not change the hash."""
+    return hashlib.sha256(Path(path).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
 def source_files():

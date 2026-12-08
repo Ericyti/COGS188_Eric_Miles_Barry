@@ -82,7 +82,7 @@
     }
   ],
   "tuned_weights_path": "results/annealing/best_weights.json",
-  "tuned_weights_sha256": "2e0bcf53b45a400f5e1feac93c90211b3c1c15c7f5e994047df6d632ff63cd23",
+  "tuned_weights_sha256": "597c511110a65d12442e32bdf2fcd7caf01c38c3d9e20355ea184034e42b3a11",
   "tuned_selection": {
     "rule": "highest mean margin on the validation deals among the grid runs",
     "chosen": "t0=4_cooling=0.99_step=0.3_K=40",
@@ -166,7 +166,7 @@
     "weights": {
       "tuned": {
         "path": "results/annealing/best_weights.json",
-        "sha256": "2e0bcf53b45a400f5e1feac93c90211b3c1c15c7f5e994047df6d632ff63cd23"
+        "sha256": "597c511110a65d12442e32bdf2fcd7caf01c38c3d9e20355ea184034e42b3a11"
       }
     },
     "python": "3.14.0",
