@@ -1,4 +1,7 @@
 """Rules checked against hand-worked examples (seat 1's left neighbour is seat 3, right neighbour is seat 2)."""
+from collections import Counter
+
+import pytest
 from helpers import BUILD, BUILD_FREE, DISCARD, WONDER, card, first, give, scripted, setup_env
 
 from SevenWonEnv.envs.SevenWonderEnv import SevenWonderEnv
@@ -27,6 +30,34 @@ def test_deck_sizes_and_guilds():
         guilds = [c for hand in env.cardShuffled[2] for c in hand if c.color == "purple"]
         assert len(guilds) == n + 2
         assert len({c.name for c in guilds}) == n + 2
+
+
+@pytest.mark.parametrize("n", [3, 4, 5, 6, 7])
+def test_hands_pass_left_right_left(n):
+    """Rulebook p. 5: hands pass to the left neighbour in Ages I and III and to the right neighbour in Age II.
+    The left neighbour is the one whose resources cost westTradePrices (seat i-1); the right one is seat i+1."""
+    env = SevenWonderEnv(player=n, seed=n)
+    assert env.playerList[1].left.player == n and env.playerList[1].right.player == 2
+    passes = Counter()
+    while not env.done:
+        before = {s: Counter(c.name for c in env.playerList[s].hand) for s in env.seats()}
+        age, last = env.age, env.turn == 5
+        used = {}
+
+        def chooser(game, seat, options, kind):
+            if kind == "turn":
+                used[seat] = options[0].card.name  # option 0 discards the first card in hand
+            return 0
+
+        env.play_turn(chooser)
+        if last:
+            continue
+        for s in env.seats():
+            p = env.playerList[s]
+            to = p.left if age % 2 == 1 else p.right
+            assert Counter(c.name for c in to.hand) == before[s] - Counter([used[s]])
+            passes[age] += 1
+    assert set(passes) == {1, 2, 3}
 
 
 # ---------------------------------------------------------------- scoring
@@ -104,6 +135,18 @@ def test_trade_quantity_and_split_between_neighbours():
     p2.resource["ore"] = 0
     assert p1.checkLeftRight(2, "ore") is None  # only one ore available in total
     assert p1.checkLeftRight(1, "ore") == (2, 0)
+
+
+def test_either_or_card_sells_one_unit_per_purchase():
+    """A neighbour's Clay Pit (clay OR ore) can supply clay or ore in one purchase, not both."""
+    env = setup_env([("Giza", "A"), ("Ephesus", "A"), ("Alexandria", "A")])  # stone, papyrus, glass
+    p1, p2, p3 = (env.playerList[s] for s in (1, 2, 3))
+    p1.coin = 10
+    give(p2, "clay pit", "lumber yard")  # right neighbour: clay-or-ore, wood
+    stables = card("stables")  # wood + clay + ore
+    assert p1.playable(stables) == (-1, -1)  # one clay pit cannot cover both clay and ore
+    give(p3, "ore vein")  # left neighbour now sells the ore
+    assert p1.playable(stables) == (2, 4)  # ore from the left; wood and clay from the right
 
 
 def test_only_brown_grey_and_starting_resources_are_tradable():

@@ -1,0 +1,32 @@
+{
+  "agents": [
+    "random",
+    "greedy",
+    "tuned"
+  ],
+  "mode": "round-robin",
+  "players": 3,
+  "seeds": 100,
+  "seed_base": 0,
+  "processes": 4,
+  "sides": "random",
+  "log_decisions": false,
+  "out": "results/heuristic_rr_3p",
+  "argv": [
+    "scripts/run_tournament.py",
+    "--agents",
+    "random",
+    "greedy",
+    "tuned",
+    "--players",
+    "3",
+    "--seeds",
+    "100",
+    "--processes",
+    "4",
+    "--out",
+    "results/heuristic_rr_3p"
+  ],
+  "seconds": 19.0,
+  "note": "run in time-boxed chunks of the same seeded job list on a 4-core Linux VM; seconds = summed game time / processes"
+}

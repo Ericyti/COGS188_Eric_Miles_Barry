@@ -1,0 +1,54 @@
+{
+  "players": [
+    3,
+    5,
+    6,
+    7
+  ],
+  "agents": [
+    "greedy",
+    "tuned",
+    "mc:n_sims=200"
+  ],
+  "games": 10,
+  "engine_games": 200,
+  "out": "results/final/benchmark_frozen_mc.csv",
+  "argv": [
+    "scripts/benchmark.py",
+    "--players",
+    "3",
+    "5",
+    "6",
+    "7",
+    "--agents",
+    "greedy",
+    "tuned",
+    "mc:n_sims=200",
+    "--out",
+    "results/final/benchmark_frozen_mc.csv"
+  ],
+  "seed_base": 7000000,
+  "processes": 1,
+  "provenance": {
+    "created": "2026-12-07 19:02:15 -0800",
+    "git_commit": "d7ea461d57766f535cca008261ae03b0160135c2",
+    "git_source_dirty": true,
+    "source_sha256": "4e09e3a16596161e74f09310c080642faec9ad6362897b5cb44f460cfe315910",
+    "weights": {
+      "tuned": {
+        "path": "results/annealing/best_weights.json",
+        "sha256": "2e0bcf53b45a400f5e1feac93c90211b3c1c15c7f5e994047df6d632ff63cd23"
+      }
+    },
+    "python": "3.14.0",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.0.2",
+      "gymnasium": "1.4.0",
+      "pytest": "9.2.0"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "processor": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD"
+  }
+}

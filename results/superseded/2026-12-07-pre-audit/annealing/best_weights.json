@@ -1,0 +1,34 @@
+{
+  "weights": {
+    "points": 1.0,
+    "raw_production": 1.114497902920162,
+    "manufactured_production": 0.5229370325475688,
+    "coins": -0.8320821197859103,
+    "military_outlook": 0.42625380243330585,
+    "wonder_stages": 1.3135602444326635,
+    "science_symbols": 0.4929395564003437,
+    "trade_discounts": -0.2502727495126966,
+    "chain_prerequisites": 1.8838477810889498
+  },
+  "f_best": 15.691666666666666,
+  "tuning_seed_base": 1000000,
+  "config": {
+    "iters": 150,
+    "games": 40,
+    "opponents": [
+      "random",
+      "greedy"
+    ],
+    "t0": 2.0,
+    "cooling": 0.97,
+    "step": 0.2,
+    "fixed": [
+      "points"
+    ],
+    "start": null,
+    "seed": 0,
+    "processes": 2,
+    "sides": "random",
+    "out": "results/annealing"
+  }
+}

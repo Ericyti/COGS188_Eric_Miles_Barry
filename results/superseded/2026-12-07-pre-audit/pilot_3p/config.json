@@ -1,0 +1,30 @@
+{
+  "agents": [
+    "random",
+    "greedy",
+    "mc:n_sims=50"
+  ],
+  "mode": "round-robin",
+  "players": 3,
+  "seeds": 30,
+  "seed_base": 0,
+  "processes": 31,
+  "sides": "random",
+  "log_decisions": true,
+  "out": "results/pilot_3p",
+  "argv": [
+    "scripts/run_tournament.py",
+    "--agents",
+    "random",
+    "greedy",
+    "mc:n_sims=50",
+    "--players",
+    "3",
+    "--seeds",
+    "30",
+    "--log-decisions",
+    "--out",
+    "results/pilot_3p"
+  ],
+  "seconds": 46.3
+}

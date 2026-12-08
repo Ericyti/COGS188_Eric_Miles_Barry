@@ -10,7 +10,8 @@ class Agent(Personality):
 
     Agents may only use what ``seat`` can observe: ``options``, ``env.observation(seat)`` /
     ``env.public_board(...)``, the seat's own Player object, and ``env.determinize(seat, rng)`` /
-    ``env.preview(...)`` for look-ahead. Never read other players' hands or ``env.cardShuffled``.
+    ``env.preview(...)`` for look-ahead. Never read other players' hands, ``env.cardShuffled``, the contents of
+    ``env.discarded``, other seats' entries in ``env.history`` or Halicarnassus' ``pile`` in ``env.discardBuilds``.
     """
 
     name = "agent"

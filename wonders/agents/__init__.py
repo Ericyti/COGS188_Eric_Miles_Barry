@@ -4,6 +4,7 @@ Agents are described by spec strings so they can be given on the command line an
 ``"name"`` or ``"name:key=value,key=value"``, e.g. ``"mc:n_sims=200"`` or ``"tuned:weights=results/sa/best_weights.json"``.
 """
 import ast
+import os
 
 from SevenWonEnv.envs.mainGameEnv.Personality import RandomAI, RuleBasedAI
 from wonders.agents.base import Agent
@@ -14,6 +15,9 @@ DEFAULT_TUNED_WEIGHTS = "results/annealing/best_weights.json"
 
 
 def _tuned(weights=DEFAULT_TUNED_WEIGHTS, **kwargs):
+    if not os.path.exists(weights):
+        raise FileNotFoundError("{} not found: run scripts/anneal_grid.py (or the 'annealing' stage of "
+                                "scripts/run_experiments.py) first".format(weights))
     return HeuristicAgent(weights=weights, **kwargs)
 
 

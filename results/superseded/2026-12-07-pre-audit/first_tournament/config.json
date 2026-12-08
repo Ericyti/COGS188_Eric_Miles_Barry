@@ -1,0 +1,27 @@
+{
+  "agents": [
+    "random",
+    "greedy"
+  ],
+  "mode": "round-robin",
+  "players": 3,
+  "seeds": 10,
+  "seed_base": 0,
+  "processes": 31,
+  "sides": "random",
+  "log_decisions": false,
+  "out": "results/first_tournament",
+  "argv": [
+    "scripts/run_tournament.py",
+    "--agents",
+    "random",
+    "greedy",
+    "--players",
+    "3",
+    "--seeds",
+    "10",
+    "--out",
+    "results/first_tournament"
+  ],
+  "seconds": 1.9
+}

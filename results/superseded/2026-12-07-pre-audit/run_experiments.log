@@ -1,0 +1,532 @@
+=== 2026-12-07 13:26:31  14 step(s): first pilot budget mixed rr
+--- [1/14] first: python scripts/run_tournament.py --agents random greedy --players 3 --seeds 10 --out results/first_tournament
+2 matchup(s) x 10 deals x 3 rotations = 60 games on 31 process(es)
+  3/60 games  2s elapsed, ~30s left
+  6/60 games  2s elapsed, ~15s left
+  9/60 games  2s elapsed, ~9s left
+  12/60 games  2s elapsed, ~7s left
+  15/60 games  2s elapsed, ~5s left
+  18/60 games  2s elapsed, ~4s left
+  21/60 games  2s elapsed, ~3s left
+  24/60 games  2s elapsed, ~3s left
+  27/60 games  2s elapsed, ~2s left
+  30/60 games  2s elapsed, ~2s left
+  33/60 games  2s elapsed, ~1s left
+  36/60 games  2s elapsed, ~1s left
+  39/60 games  2s elapsed, ~1s left
+  42/60 games  2s elapsed, ~1s left
+  45/60 games  2s elapsed, ~1s left
+  48/60 games  2s elapsed, ~0s left
+  51/60 games  2s elapsed, ~0s left
+  54/60 games  2s elapsed, ~0s left
+  57/60 games  2s elapsed, ~0s left
+  60/60 games  2s elapsed, ~0s left
+
+         matchup  agent  games   chance      win_rate mean_score mean_margin  ms_per_move
+greedy vs random greedy     30 0.333333 0.967 � 0.065 42.3 � 2.2 +18.1 � 3.8         1.18
+greedy vs random random     30 0.333333 0.017 � 0.033 20.1 � 1.6 -22.1 � 3.2         0.00
+random vs greedy random     30 0.333333 0.033 � 0.065 16.3 � 2.5 -25.5 � 3.8         0.00
+random vs greedy greedy     30 0.333333 0.483 � 0.033 36.4 � 1.9  -0.7 � 1.0         1.00
+
+saved to results\first_tournament
+--- done in 4s
+--- [2/14] pilot: python scripts/run_tournament.py --agents random greedy mc:n_sims=50 --players 3 --seeds 30 --log-decisions --out results/pilot_3p
+6 matchup(s) x 30 deals x 3 rotations = 540 games on 31 process(es)
+  27/540 games  2s elapsed, ~32s left
+  54/540 games  2s elapsed, ~16s left
+  81/540 games  2s elapsed, ~10s left
+  108/540 games  11s elapsed, ~44s left
+  135/540 games  12s elapsed, ~35s left
+  162/540 games  12s elapsed, ~28s left
+  189/540 games  12s elapsed, ~22s left
+  216/540 games  12s elapsed, ~18s left
+  243/540 games  19s elapsed, ~24s left
+  270/540 games  21s elapsed, ~21s left
+  297/540 games  22s elapsed, ~18s left
+  324/540 games  30s elapsed, ~20s left
+  351/540 games  32s elapsed, ~17s left
+  378/540 games  34s elapsed, ~15s left
+  405/540 games  36s elapsed, ~12s left
+  432/540 games  38s elapsed, ~10s left
+  459/540 games  40s elapsed, ~7s left
+  486/540 games  42s elapsed, ~5s left
+  513/540 games  44s elapsed, ~2s left
+  540/540 games  46s elapsed, ~0s left
+
+               matchup        agent  games   chance      win_rate mean_score mean_margin  ms_per_move
+greedy vs mc:n_sims=50       greedy     90 0.333333 0.172 � 0.078 36.0 � 1.4  -8.7 � 2.0         1.37
+greedy vs mc:n_sims=50 mc:n_sims=50     90 0.333333 0.414 � 0.039 39.5 � 1.2  -2.5 � 0.9       132.52
+      greedy vs random       greedy     90 0.333333 0.922 � 0.056 44.5 � 1.5 +17.8 � 2.5         1.28
+      greedy vs random       random     90 0.333333 0.039 � 0.028 21.8 � 1.1 -22.8 � 2.0         0.00
+mc:n_sims=50 vs greedy mc:n_sims=50     90 0.333333 0.522 � 0.104 37.5 � 2.0  -0.8 � 2.6       126.20
+mc:n_sims=50 vs greedy       greedy     90 0.333333 0.239 � 0.052 33.5 � 1.3  -7.6 � 1.4         1.25
+mc:n_sims=50 vs random mc:n_sims=50     90 0.333333 0.978 � 0.031 47.2 � 1.6 +21.7 � 2.0       131.14
+mc:n_sims=50 vs random       random     90 0.333333 0.011 � 0.015 21.5 � 1.0 -25.8 � 1.7         0.00
+      random vs greedy       random     90 0.333333 0.011 � 0.022 16.1 � 1.3 -26.0 � 2.0         0.00
+      random vs greedy       greedy     90 0.333333 0.494 � 0.011 36.9 � 1.1  -0.3 � 0.4         1.08
+random vs mc:n_sims=50       random     90 0.333333 0.000 � 0.000 19.0 � 1.2 -27.0 � 1.8         0.00
+random vs mc:n_sims=50 mc:n_sims=50     90 0.333333 0.500 � 0.000 40.5 � 1.2  -0.0 � 0.0       134.56
+
+saved to results\pilot_3p
+--- done in 47s
+--- [3/14] budget: python scripts/run_tournament.py --mode mixed --agents mc:n_sims=25 greedy greedy greedy --players 4 --seeds 30 --out results/mc_budget/n_sims_25
+1 matchup(s) x 30 deals x 4 rotations = 120 games on 31 process(es)
+  6/120 games  3s elapsed, ~57s left
+  12/120 games  3s elapsed, ~29s left
+  18/120 games  3s elapsed, ~19s left
+  24/120 games  3s elapsed, ~14s left
+  30/120 games  4s elapsed, ~11s left
+  36/120 games  4s elapsed, ~10s left
+  42/120 games  5s elapsed, ~9s left
+  48/120 games  5s elapsed, ~7s left
+  54/120 games  5s elapsed, ~6s left
+  60/120 games  5s elapsed, ~5s left
+  66/120 games  6s elapsed, ~5s left
+  72/120 games  6s elapsed, ~4s left
+  78/120 games  6s elapsed, ~3s left
+  84/120 games  6s elapsed, ~3s left
+  90/120 games  7s elapsed, ~2s left
+  96/120 games  7s elapsed, ~2s left
+  102/120 games  8s elapsed, ~1s left
+  108/120 games  8s elapsed, ~1s left
+  114/120 games  8s elapsed, ~0s left
+  120/120 games  8s elapsed, ~0s left
+
+matchup        agent  games  chance      win_rate mean_score mean_margin  ms_per_move
+  mixed mc:n_sims=25    120    0.25 0.383 � 0.087 35.7 � 1.7  -4.3 � 2.1        77.95
+  mixed       greedy    120    0.25 0.206 � 0.029 31.6 � 0.7 -10.1 � 1.0         1.35
+
+saved to results\mc_budget\n_sims_25
+--- done in 9s
+--- [4/14] budget: python scripts/run_tournament.py --mode mixed --agents mc:n_sims=50 greedy greedy greedy --players 4 --seeds 30 --out results/mc_budget/n_sims_50
+1 matchup(s) x 30 deals x 4 rotations = 120 games on 31 process(es)
+  6/120 games  4s elapsed, ~85s left
+  12/120 games  5s elapsed, ~43s left
+  18/120 games  5s elapsed, ~28s left
+  24/120 games  5s elapsed, ~20s left
+  30/120 games  5s elapsed, ~16s left
+  36/120 games  7s elapsed, ~17s left
+  42/120 games  8s elapsed, ~14s left
+  48/120 games  8s elapsed, ~12s left
+  54/120 games  8s elapsed, ~10s left
+  60/120 games  8s elapsed, ~8s left
+  66/120 games  10s elapsed, ~8s left
+  72/120 games  11s elapsed, ~7s left
+  78/120 games  11s elapsed, ~6s left
+  84/120 games  11s elapsed, ~5s left
+  90/120 games  12s elapsed, ~4s left
+  96/120 games  13s elapsed, ~3s left
+  102/120 games  13s elapsed, ~2s left
+  108/120 games  14s elapsed, ~2s left
+  114/120 games  14s elapsed, ~1s left
+  120/120 games  14s elapsed, ~0s left
+
+matchup        agent  games  chance      win_rate mean_score mean_margin  ms_per_move
+  mixed mc:n_sims=50    120    0.25 0.492 � 0.090 38.6 � 1.7  -0.7 � 1.9       160.93
+  mixed       greedy    120    0.25 0.169 � 0.030 31.6 � 0.6 -10.7 � 1.1         1.41
+
+saved to results\mc_budget\n_sims_50
+--- done in 15s
+--- [5/14] budget: python scripts/run_tournament.py --mode mixed --agents mc:n_sims=100 greedy greedy greedy --players 4 --seeds 30 --out results/mc_budget/n_sims_100
+1 matchup(s) x 30 deals x 4 rotations = 120 games on 31 process(es)
+  6/120 games  8s elapsed, ~147s left
+  12/120 games  8s elapsed, ~71s left
+  18/120 games  8s elapsed, ~47s left
+  24/120 games  9s elapsed, ~34s left
+  30/120 games  10s elapsed, ~30s left
+  36/120 games  13s elapsed, ~30s left
+  42/120 games  14s elapsed, ~26s left
+  48/120 games  14s elapsed, ~21s left
+  54/120 games  15s elapsed, ~18s left
+  60/120 games  16s elapsed, ~16s left
+  66/120 games  19s elapsed, ~15s left
+  72/120 games  20s elapsed, ~13s left
+  78/120 games  20s elapsed, ~11s left
+  84/120 games  21s elapsed, ~9s left
+  90/120 games  22s elapsed, ~7s left
+  96/120 games  25s elapsed, ~6s left
+  102/120 games  26s elapsed, ~5s left
+  108/120 games  26s elapsed, ~3s left
+  114/120 games  27s elapsed, ~1s left
+  120/120 games  27s elapsed, ~0s left
+
+matchup         agent  games  chance      win_rate mean_score mean_margin  ms_per_move
+  mixed mc:n_sims=100    120    0.25 0.729 � 0.079 44.6 � 1.7  +6.0 � 2.1       332.50
+  mixed        greedy    120    0.25 0.090 � 0.026 31.2 � 0.7 -15.3 � 1.4         1.47
+
+saved to results\mc_budget\n_sims_100
+--- done in 28s
+--- [6/14] budget: python scripts/run_tournament.py --mode mixed --agents mc:n_sims=200 greedy greedy greedy --players 4 --seeds 30 --out results/mc_budget/n_sims_200
+1 matchup(s) x 30 deals x 4 rotations = 120 games on 31 process(es)
+  6/120 games  14s elapsed, ~259s left
+  12/120 games  14s elapsed, ~126s left
+  18/120 games  15s elapsed, ~83s left
+  24/120 games  17s elapsed, ~66s left
+  30/120 games  18s elapsed, ~53s left
+  36/120 games  26s elapsed, ~60s left
+  42/120 games  26s elapsed, ~49s left
+  48/120 games  28s elapsed, ~41s left
+  54/120 games  28s elapsed, ~35s left
+  60/120 games  30s elapsed, ~30s left
+  66/120 games  37s elapsed, ~31s left
+  72/120 games  39s elapsed, ~26s left
+  78/120 games  40s elapsed, ~21s left
+  84/120 games  42s elapsed, ~18s left
+  90/120 games  43s elapsed, ~14s left
+  96/120 games  49s elapsed, ~12s left
+  102/120 games  50s elapsed, ~9s left
+  108/120 games  51s elapsed, ~6s left
+  114/120 games  53s elapsed, ~3s left
+  120/120 games  55s elapsed, ~0s left
+
+matchup         agent  games  chance      win_rate mean_score mean_margin  ms_per_move
+  mixed mc:n_sims=200    120    0.25 0.850 � 0.064 48.4 � 1.6 +10.7 � 1.9       685.96
+  mixed        greedy    120    0.25 0.050 � 0.021 30.7 � 0.6 -18.4 � 1.4         1.49
+
+saved to results\mc_budget\n_sims_200
+--- done in 56s
+--- [7/14] budget: python scripts/run_tournament.py --mode mixed --agents mc:n_sims=400 greedy greedy greedy --players 4 --seeds 30 --out results/mc_budget/n_sims_400
+1 matchup(s) x 30 deals x 4 rotations = 120 games on 31 process(es)
+  6/120 games  25s elapsed, ~480s left
+  12/120 games  26s elapsed, ~237s left
+  18/120 games  28s elapsed, ~157s left
+  24/120 games  28s elapsed, ~114s left
+  30/120 games  35s elapsed, ~105s left
+  36/120 games  49s elapsed, ~115s left
+  42/120 games  51s elapsed, ~95s left
+  48/120 games  53s elapsed, ~80s left
+  54/120 games  54s elapsed, ~66s left
+  60/120 games  59s elapsed, ~59s left
+  66/120 games  73s elapsed, ~60s left
+  72/120 games  76s elapsed, ~50s left
+  78/120 games  77s elapsed, ~42s left
+  84/120 games  80s elapsed, ~34s left
+  90/120 games  83s elapsed, ~28s left
+  96/120 games  96s elapsed, ~24s left
+  102/120 games  100s elapsed, ~18s left
+  108/120 games  102s elapsed, ~11s left
+  114/120 games  103s elapsed, ~5s left
+  120/120 games  105s elapsed, ~0s left
+
+matchup         agent  games  chance      win_rate mean_score mean_margin  ms_per_move
+  mixed mc:n_sims=400    120    0.25 0.958 � 0.036 53.1 � 1.5 +14.7 � 1.7      1377.13
+  mixed        greedy    120    0.25 0.014 � 0.012 31.4 � 0.6 -22.0 � 1.5         1.50
+
+saved to results\mc_budget\n_sims_400
+--- done in 107s
+--- [8/14] budget: python scripts/run_tournament.py --mode mixed --agents mc:n_sims=800 greedy greedy greedy --players 4 --seeds 30 --out results/mc_budget/n_sims_800
+1 matchup(s) x 30 deals x 4 rotations = 120 games on 31 process(es)
+  6/120 games  49s elapsed, ~927s left
+  12/120 games  51s elapsed, ~463s left
+  18/120 games  53s elapsed, ~298s left
+  24/120 games  55s elapsed, ~220s left
+  30/120 games  57s elapsed, ~172s left
+  36/120 games  93s elapsed, ~218s left
+  42/120 games  96s elapsed, ~179s left
+  48/120 games  98s elapsed, ~147s left
+  54/120 games  101s elapsed, ~123s left
+  60/120 games  107s elapsed, ~107s left
+  66/120 games  140s elapsed, ~115s left
+  72/120 games  146s elapsed, ~97s left
+  78/120 games  151s elapsed, ~81s left
+  84/120 games  155s elapsed, ~66s left
+  90/120 games  160s elapsed, ~53s left
+  96/120 games  187s elapsed, ~47s left
+  102/120 games  192s elapsed, ~34s left
+  108/120 games  196s elapsed, ~22s left
+  114/120 games  197s elapsed, ~10s left
+  120/120 games  203s elapsed, ~0s left
+
+matchup         agent  games  chance      win_rate mean_score mean_margin  ms_per_move
+  mixed mc:n_sims=800    120    0.25 0.958 � 0.036 54.1 � 1.5 +16.3 � 1.7      2638.44
+  mixed        greedy    120    0.25 0.014 � 0.012 30.9 � 0.6 -23.4 � 1.4         1.48
+
+saved to results\mc_budget\n_sims_800
+--- done in 204s
+--- [9/14] mixed: python scripts/run_tournament.py --mode mixed --agents random greedy tuned mc:n_sims=100 --players 4 --seeds 200 --log-decisions
+1 matchup(s) x 200 deals x 4 rotations = 800 games on 31 process(es)
+  40/800 games  19s elapsed, ~367s left
+  80/800 games  21s elapsed, ~190s left
+  120/800 games  39s elapsed, ~218s left
+  160/800 games  40s elapsed, ~161s left
+  200/800 games  56s elapsed, ~168s left
+  240/800 games  58s elapsed, ~136s left
+  280/800 games  73s elapsed, ~135s left
+  320/800 games  76s elapsed, ~114s left
+  360/800 games  80s elapsed, ~98s left
+  400/800 games  94s elapsed, ~94s left
+  440/800 games  98s elapsed, ~80s left
+  480/800 games  112s elapsed, ~74s left
+  520/800 games  116s elapsed, ~62s left
+  560/800 games  125s elapsed, ~54s left
+  600/800 games  132s elapsed, ~44s left
+  640/800 games  138s elapsed, ~34s left
+  680/800 games  151s elapsed, ~27s left
+  720/800 games  155s elapsed, ~17s left
+  760/800 games  166s elapsed, ~9s left
+  800/800 games  170s elapsed, ~0s left
+
+matchup         agent  games  chance      win_rate mean_score mean_margin  ms_per_move
+  mixed        random    800    0.25 0.000 � 0.000 19.2 � 0.4 -33.7 � 0.6         0.00
+  mixed        greedy    800    0.25 0.064 � 0.017 39.1 � 0.5 -13.5 � 0.7         1.59
+  mixed         tuned    800    0.25 0.416 � 0.034 47.2 � 0.6  -2.1 � 0.8         1.58
+  mixed mc:n_sims=100    800    0.25 0.520 � 0.035 48.3 � 0.6  -0.3 � 0.8       337.30
+
+saved to results\mixed_4p
+--- done in 171s
+--- [10/14] rr: python scripts/run_tournament.py --agents random greedy tuned mc:n_sims=100 --players 3 --seeds 20 --log-decisions
+12 matchup(s) x 20 deals x 3 rotations = 720 games on 31 process(es)
+  36/720 games  2s elapsed, ~34s left
+  72/720 games  2s elapsed, ~17s left
+  108/720 games  2s elapsed, ~11s left
+  144/720 games  3s elapsed, ~13s left
+  180/720 games  4s elapsed, ~13s left
+  216/720 games  7s elapsed, ~17s left
+  252/720 games  20s elapsed, ~37s left
+  288/720 games  23s elapsed, ~34s left
+  324/720 games  26s elapsed, ~32s left
+  360/720 games  27s elapsed, ~27s left
+  396/720 games  30s elapsed, ~24s left
+  432/720 games  39s elapsed, ~26s left
+  468/720 games  42s elapsed, ~23s left
+  504/720 games  60s elapsed, ~26s left
+  540/720 games  65s elapsed, ~22s left
+  576/720 games  71s elapsed, ~18s left
+  612/720 games  77s elapsed, ~14s left
+  648/720 games  82s elapsed, ~9s left
+  684/720 games  88s elapsed, ~5s left
+  720/720 games  93s elapsed, ~0s left
+
+                matchup         agent  games   chance      win_rate mean_score mean_margin  ms_per_move
+greedy vs mc:n_sims=100        greedy     60 0.333333 0.083 � 0.071 34.6 � 1.7 -11.1 � 2.0         1.35
+greedy vs mc:n_sims=100 mc:n_sims=100     60 0.333333 0.458 � 0.035 41.5 � 1.4  -1.1 � 0.7       262.63
+       greedy vs random        greedy     60 0.333333 0.933 � 0.064 43.9 � 1.9 +18.2 � 3.0         1.25
+       greedy vs random        random     60 0.333333 0.033 � 0.032 21.2 � 1.3 -22.8 � 2.6         0.00
+        greedy vs tuned        greedy     60 0.333333 0.033 � 0.046 34.6 � 2.3 -19.7 � 2.6         1.44
+        greedy vs tuned         tuned     60 0.333333 0.483 � 0.023 49.4 � 1.5  -0.3 � 0.3         1.47
+mc:n_sims=100 vs greedy mc:n_sims=100     60 0.333333 0.683 � 0.119 42.4 � 2.5  +5.8 � 3.0       263.34
+mc:n_sims=100 vs greedy        greedy     60 0.333333 0.158 � 0.059 32.5 � 1.6 -11.1 � 2.3         1.33
+mc:n_sims=100 vs random mc:n_sims=100     60 0.333333 0.983 � 0.033 49.3 � 2.3 +24.8 � 2.7       272.53
+mc:n_sims=100 vs random        random     60 0.333333 0.008 � 0.016 21.1 � 1.3 -28.2 � 2.4         0.00
+ mc:n_sims=100 vs tuned mc:n_sims=100     60 0.333333 0.400 � 0.125 46.8 � 2.2  -4.4 � 2.7       269.81
+ mc:n_sims=100 vs tuned         tuned     60 0.333333 0.300 � 0.063 46.9 � 1.3  -4.5 � 1.3         1.40
+       random vs greedy        random     60 0.333333 0.017 � 0.033 15.7 � 1.5 -26.5 � 2.5         0.00
+       random vs greedy        greedy     60 0.333333 0.492 � 0.016 36.8 � 1.3  -0.5 � 0.6         1.06
+random vs mc:n_sims=100        random     60 0.333333 0.000 � 0.000 19.3 � 1.5 -26.8 � 2.3         0.00
+random vs mc:n_sims=100 mc:n_sims=100     60 0.333333 0.500 � 0.000 41.8 � 1.3  +0.0 � 0.0       266.68
+        random vs tuned        random     60 0.333333 0.017 � 0.033 21.1 � 2.0 -35.0 � 2.9         0.00
+        random vs tuned         tuned     60 0.333333 0.492 � 0.016 51.6 � 1.5  -0.1 � 0.1         1.44
+        tuned vs greedy         tuned     60 0.333333 0.867 � 0.087 47.4 � 2.1 +12.7 � 2.7         1.24
+        tuned vs greedy        greedy     60 0.333333 0.067 � 0.043 31.2 � 1.4 -16.5 � 2.3         1.13
+ tuned vs mc:n_sims=100         tuned     60 0.333333 0.383 � 0.124 44.1 � 1.7  -3.0 � 2.3         1.44
+ tuned vs mc:n_sims=100 mc:n_sims=100     60 0.333333 0.308 � 0.062 41.9 � 1.5  -5.5 � 1.4       285.89
+        tuned vs random         tuned     60 0.333333 1.000 � 0.000 56.5 � 1.6 +27.3 � 2.1         1.40
+        tuned vs random        random     60 0.333333 0.000 � 0.000 24.4 � 1.2 -32.1 � 1.9         0.00
+
+saved to results\round_robin_3p
+--- done in 95s
+--- [11/14] rr: python scripts/run_tournament.py --agents random greedy tuned mc:n_sims=100 --players 4 --seeds 20 --log-decisions
+12 matchup(s) x 20 deals x 4 rotations = 960 games on 31 process(es)
+  48/960 games  2s elapsed, ~37s left
+  96/960 games  2s elapsed, ~20s left
+  144/960 games  2s elapsed, ~13s left
+  192/960 games  3s elapsed, ~12s left
+  240/960 games  4s elapsed, ~11s left
+  288/960 games  5s elapsed, ~13s left
+  336/960 games  59s elapsed, ~109s left
+  384/960 games  64s elapsed, ~96s left
+  432/960 games  65s elapsed, ~79s left
+  480/960 games  65s elapsed, ~65s left
+  528/960 games  67s elapsed, ~55s left
+  576/960 games  104s elapsed, ~69s left
+  624/960 games  122s elapsed, ~66s left
+  672/960 games  143s elapsed, ~61s left
+  720/960 games  162s elapsed, ~54s left
+  768/960 games  176s elapsed, ~44s left
+  816/960 games  184s elapsed, ~32s left
+  864/960 games  195s elapsed, ~22s left
+  912/960 games  204s elapsed, ~11s left
+  960/960 games  212s elapsed, ~0s left
+
+                matchup         agent  games  chance      win_rate mean_score mean_margin  ms_per_move
+greedy vs mc:n_sims=100        greedy     80    0.25 0.087 � 0.062 34.7 � 1.5 -12.8 � 1.9         1.75
+greedy vs mc:n_sims=100 mc:n_sims=100     80    0.25 0.304 � 0.021 40.9 � 1.0  -4.9 � 0.7       360.42
+       greedy vs random        greedy     80    0.25 0.838 � 0.081 43.1 � 1.7 +11.5 � 2.3         1.93
+       greedy vs random        random     80    0.25 0.054 � 0.027 23.7 � 0.8 -19.9 � 1.8         0.00
+        greedy vs tuned        greedy     80    0.25 0.013 � 0.024 35.6 � 1.6 -20.7 � 2.1         1.93
+        greedy vs tuned         tuned     80    0.25 0.329 � 0.008 48.2 � 1.1  -5.5 � 0.6         1.92
+mc:n_sims=100 vs greedy mc:n_sims=100     80    0.25 0.744 � 0.095 43.9 � 2.1  +5.7 � 2.6       334.69
+mc:n_sims=100 vs greedy        greedy     80    0.25 0.085 � 0.032 30.9 � 0.8 -14.8 � 1.7         1.50
+mc:n_sims=100 vs random mc:n_sims=100     80    0.25 0.988 � 0.024 50.2 � 1.7 +19.9 � 2.1       339.06
+mc:n_sims=100 vs random        random     80    0.25 0.004 � 0.008 23.5 � 0.6 -26.8 � 1.8         0.00
+ mc:n_sims=100 vs tuned mc:n_sims=100     80    0.25 0.300 � 0.101 46.3 � 2.1  -5.4 � 2.3       331.49
+ mc:n_sims=100 vs tuned         tuned     80    0.25 0.233 � 0.034 45.6 � 0.8  -6.7 � 1.1         1.56
+       random vs greedy        random     80    0.25 0.013 � 0.024 17.6 � 1.3 -23.9 � 2.0         0.00
+       random vs greedy        greedy     80    0.25 0.329 � 0.008 33.5 � 0.8  -6.2 � 0.6         1.27
+random vs mc:n_sims=100        random     80    0.25 0.000 � 0.000 20.8 � 1.2 -28.9 � 1.8         0.01
+random vs mc:n_sims=100 mc:n_sims=100     80    0.25 0.333 � 0.000 42.5 � 1.0  -4.7 � 0.5       364.40
+        random vs tuned        random     80    0.25 0.000 � 0.000 22.1 � 1.3 -35.2 � 2.0         0.00
+        random vs tuned         tuned     80    0.25 0.333 � 0.000 50.0 � 0.9  -4.9 � 0.6         1.66
+        tuned vs greedy         tuned     80    0.25 0.800 � 0.088 48.4 � 1.9 +10.2 � 2.5         1.63
+        tuned vs greedy        greedy     80    0.25 0.067 � 0.029 31.1 � 0.9 -18.4 � 1.8         1.54
+ tuned vs mc:n_sims=100         tuned     80    0.25 0.312 � 0.102 43.2 � 1.6  -3.7 � 1.8         1.68
+ tuned vs mc:n_sims=100 mc:n_sims=100     80    0.25 0.229 � 0.034 40.5 � 0.9  -6.7 � 1.2       358.39
+        tuned vs random         tuned     80    0.25 1.000 � 0.000 55.2 � 1.6 +23.2 � 2.0         1.79
+        tuned vs random        random     80    0.25 0.000 � 0.000 24.5 � 0.7 -30.8 � 1.7         0.00
+
+saved to results\round_robin_4p
+--- done in 214s
+--- [12/14] rr: python scripts/run_tournament.py --agents random greedy tuned mc:n_sims=100 --players 5 --seeds 20 --log-decisions
+12 matchup(s) x 20 deals x 5 rotations = 1200 games on 31 process(es)
+  60/1200 games  2s elapsed, ~41s left
+  120/1200 games  3s elapsed, ~24s left
+  180/1200 games  3s elapsed, ~16s left
+  240/1200 games  3s elapsed, ~12s left
+  300/1200 games  4s elapsed, ~11s left
+  360/1200 games  6s elapsed, ~14s left
+  420/1200 games  136s elapsed, ~253s left
+  480/1200 games  147s elapsed, ~220s left
+  540/1200 games  148s elapsed, ~181s left
+  600/1200 games  149s elapsed, ~149s left
+  660/1200 games  151s elapsed, ~124s left
+  720/1200 games  157s elapsed, ~105s left
+  780/1200 games  278s elapsed, ~150s left
+  840/1200 games  295s elapsed, ~126s left
+  900/1200 games  320s elapsed, ~107s left
+  960/1200 games  346s elapsed, ~86s left
+  1020/1200 games  374s elapsed, ~66s left
+  1080/1200 games  395s elapsed, ~44s left
+  1140/1200 games  404s elapsed, ~21s left
+  1200/1200 games  414s elapsed, ~0s left
+
+                matchup         agent  games  chance      win_rate mean_score mean_margin  ms_per_move
+greedy vs mc:n_sims=100        greedy    100     0.2 0.040 � 0.039 34.7 � 1.4 -14.1 � 1.9         1.84
+greedy vs mc:n_sims=100 mc:n_sims=100    100     0.2 0.240 � 0.010 40.4 � 0.8  -7.3 � 0.7       457.60
+       greedy vs random        greedy    100     0.2 0.820 � 0.076 43.9 � 1.7  +9.8 � 2.1         1.77
+       greedy vs random        random    100     0.2 0.045 � 0.019 24.4 � 0.6 -20.3 � 1.6         0.00
+        greedy vs tuned        greedy    100     0.2 0.000 � 0.000 35.6 � 1.3 -21.2 � 1.6         2.09
+        greedy vs tuned         tuned    100     0.2 0.250 � 0.000 47.6 � 0.6  -7.6 � 0.7         2.08
+mc:n_sims=100 vs greedy mc:n_sims=100    100     0.2 0.710 � 0.089 45.6 � 1.8  +5.1 � 2.0       383.68
+mc:n_sims=100 vs greedy        greedy    100     0.2 0.072 � 0.022 30.7 � 0.6 -16.6 � 1.4         1.48
+mc:n_sims=100 vs random mc:n_sims=100    100     0.2 0.950 � 0.043 50.9 � 1.6 +18.1 � 2.1       417.32
+mc:n_sims=100 vs random        random    100     0.2 0.013 � 0.011 24.6 � 0.6 -26.6 � 1.6         0.00
+ mc:n_sims=100 vs tuned mc:n_sims=100    100     0.2 0.160 � 0.072 43.2 � 1.9 -10.6 � 2.2       390.44
+ mc:n_sims=100 vs tuned         tuned    100     0.2 0.210 � 0.018 45.7 � 0.8  -8.0 � 0.7         1.63
+       random vs greedy        random    100     0.2 0.000 � 0.000 17.6 � 1.2 -26.2 � 1.6         0.00
+       random vs greedy        greedy    100     0.2 0.250 � 0.000 33.2 � 0.6  -8.9 � 0.7         1.40
+random vs mc:n_sims=100        random    100     0.2 0.000 � 0.000 21.1 � 1.3 -29.3 � 1.7         0.00
+random vs mc:n_sims=100 mc:n_sims=100    100     0.2 0.250 � 0.000 42.1 � 0.8  -6.9 � 0.6       487.39
+        random vs tuned        random    100     0.2 0.010 � 0.020 21.6 � 1.3 -35.9 � 1.9         0.00
+        random vs tuned         tuned    100     0.2 0.247 � 0.005 48.2 � 0.7  -7.6 � 0.7         1.86
+        tuned vs greedy         tuned    100     0.2 0.810 � 0.077 48.5 � 1.7  +9.2 � 2.2         1.75
+        tuned vs greedy        greedy    100     0.2 0.048 � 0.019 30.0 � 0.6 -19.7 � 1.4         1.57
+ tuned vs mc:n_sims=100         tuned    100     0.2 0.210 � 0.080 42.6 � 1.3  -7.4 � 1.9         1.78
+ tuned vs mc:n_sims=100 mc:n_sims=100    100     0.2 0.198 � 0.020 40.8 � 0.7  -9.2 � 0.8       454.13
+        tuned vs random         tuned    100     0.2 0.980 � 0.028 55.0 � 1.5 +21.0 � 1.8         2.01
+        tuned vs random        random    100     0.2 0.005 � 0.007 25.4 � 0.7 -29.7 � 1.7         0.00
+
+saved to results\round_robin_5p
+--- done in 417s
+--- [13/14] rr: python scripts/run_tournament.py --agents random greedy tuned mc:n_sims=100 --players 6 --seeds 20 --log-decisions
+12 matchup(s) x 20 deals x 6 rotations = 1440 games on 31 process(es)
+  72/1440 games  2s elapsed, ~44s left
+  144/1440 games  3s elapsed, ~26s left
+  216/1440 games  3s elapsed, ~19s left
+  288/1440 games  4s elapsed, ~15s left
+  360/1440 games  4s elapsed, ~13s left
+  432/1440 games  8s elapsed, ~18s left
+  504/1440 games  253s elapsed, ~469s left
+  576/1440 games  269s elapsed, ~404s left
+  648/1440 games  271s elapsed, ~331s left
+  720/1440 games  272s elapsed, ~272s left
+  792/1440 games  274s elapsed, ~225s left
+  864/1440 games  292s elapsed, ~194s left
+  936/1440 games  528s elapsed, ~284s left
+  1008/1440 games  553s elapsed, ~237s left
+  1080/1440 games  591s elapsed, ~197s left
+  1152/1440 games  621s elapsed, ~155s left
+  1224/1440 games  644s elapsed, ~114s left
+  1296/1440 games  694s elapsed, ~77s left
+  1368/1440 games  714s elapsed, ~38s left
+  1440/1440 games  750s elapsed, ~0s left
+
+                matchup         agent  games   chance      win_rate mean_score mean_margin  ms_per_move
+greedy vs mc:n_sims=100        greedy    120 0.166667 0.042 � 0.036 36.0 � 1.3 -15.8 � 1.6         2.07
+greedy vs mc:n_sims=100 mc:n_sims=100    120 0.166667 0.192 � 0.007 41.6 � 0.6  -9.3 � 0.6       569.91
+       greedy vs random        greedy    120 0.166667 0.767 � 0.076 43.9 � 1.5  +7.9 � 1.8         1.83
+       greedy vs random        random    120 0.166667 0.047 � 0.015 25.0 � 0.5 -20.0 � 1.5         0.00
+        greedy vs tuned        greedy    120 0.166667 0.017 � 0.023 36.4 � 1.3 -21.8 � 1.9         2.20
+        greedy vs tuned         tuned    120 0.166667 0.197 � 0.005 48.4 � 0.5  -8.8 � 0.7         2.21
+mc:n_sims=100 vs greedy mc:n_sims=100    120 0.166667 0.650 � 0.086 45.2 � 1.9  +4.9 � 2.2       473.42
+mc:n_sims=100 vs greedy        greedy    120 0.166667 0.070 � 0.017 30.2 � 0.4 -17.6 � 1.4         1.65
+mc:n_sims=100 vs random mc:n_sims=100    120 0.166667 0.917 � 0.050 50.8 � 1.4 +15.1 � 1.7       527.85
+mc:n_sims=100 vs random        random    120 0.166667 0.017 � 0.010 24.9 � 0.4 -26.1 � 1.4         0.00
+ mc:n_sims=100 vs tuned mc:n_sims=100    120 0.166667 0.167 � 0.067 44.2 � 1.6 -12.1 � 2.0       536.76
+ mc:n_sims=100 vs tuned         tuned    120 0.166667 0.167 � 0.013 47.0 � 0.6  -9.2 � 0.7         2.01
+       random vs greedy        random    120 0.166667 0.008 � 0.016 17.9 � 1.1 -26.5 � 1.5         0.00
+       random vs greedy        greedy    120 0.166667 0.198 � 0.003 32.1 � 0.5 -10.9 � 0.7         1.48
+random vs mc:n_sims=100        random    120 0.166667 0.000 � 0.000 20.6 � 1.0 -31.9 � 1.4         0.00
+random vs mc:n_sims=100 mc:n_sims=100    120 0.166667 0.200 � 0.000 42.6 � 0.5  -8.9 � 0.6       576.06
+        random vs tuned        random    120 0.166667 0.000 � 0.000 22.2 � 1.1 -37.1 � 1.6         0.00
+        random vs tuned         tuned    120 0.166667 0.200 � 0.000 49.3 � 0.5  -8.8 � 0.6         2.06
+        tuned vs greedy         tuned    120 0.166667 0.842 � 0.066 50.9 � 1.6 +10.3 � 1.9         2.05
+        tuned vs greedy        greedy    120 0.166667 0.032 � 0.013 30.1 � 0.4 -21.6 � 1.4         1.70
+ tuned vs mc:n_sims=100         tuned    120 0.166667 0.154 � 0.064 45.0 � 1.1  -6.8 � 1.3         1.94
+ tuned vs mc:n_sims=100 mc:n_sims=100    120 0.166667 0.169 � 0.013 41.9 � 0.6  -9.6 � 0.7       557.96
+        tuned vs random         tuned    120 0.166667 0.975 � 0.028 54.5 � 1.2 +18.6 � 1.6         2.16
+        tuned vs random        random    120 0.166667 0.005 � 0.006 25.3 � 0.5 -29.2 � 1.3         0.00
+
+saved to results\round_robin_6p
+--- done in 753s
+--- [14/14] rr: python scripts/run_tournament.py --agents random greedy tuned mc:n_sims=100 --players 7 --seeds 20 --log-decisions
+12 matchup(s) x 20 deals x 7 rotations = 1680 games on 31 process(es)
+  84/1680 games  3s elapsed, ~54s left
+  168/1680 games  4s elapsed, ~32s left
+  252/1680 games  4s elapsed, ~24s left
+  336/1680 games  5s elapsed, ~20s left
+  420/1680 games  7s elapsed, ~20s left
+  504/1680 games  11s elapsed, ~25s left
+  588/1680 games  418s elapsed, ~775s left
+  672/1680 games  455s elapsed, ~683s left
+  756/1680 games  458s elapsed, ~560s left
+  840/1680 games  462s elapsed, ~462s left
+  924/1680 games  465s elapsed, ~381s left
+  1008/1680 games  491s elapsed, ~328s left
+  1092/1680 games  884s elapsed, ~476s left
+  1176/1680 games  945s elapsed, ~405s left
+  1260/1680 games  986s elapsed, ~329s left
+  1344/1680 games  1023s elapsed, ~256s left
+  1428/1680 games  1063s elapsed, ~188s left
+  1512/1680 games  1103s elapsed, ~123s left
+  1596/1680 games  1139s elapsed, ~60s left
+  1680/1680 games  1246s elapsed, ~0s left
+
+                matchup         agent  games   chance      win_rate mean_score mean_margin  ms_per_move
+greedy vs mc:n_sims=100        greedy    140 0.142857 0.021 � 0.024 35.2 � 1.1 -15.9 � 1.5         2.30
+greedy vs mc:n_sims=100 mc:n_sims=100    140 0.142857 0.163 � 0.004 40.9 � 0.5  -9.6 � 0.6       666.84
+       greedy vs random        greedy    140 0.142857 0.843 � 0.061 43.6 � 1.3  +7.8 � 1.5         1.98
+       greedy vs random        random    140 0.142857 0.026 � 0.010 24.3 � 0.4 -20.2 � 1.2         0.00
+        greedy vs tuned        greedy    140 0.142857 0.000 � 0.000 34.7 � 1.1 -23.7 � 1.5         2.37
+        greedy vs tuned         tuned    140 0.142857 0.167 � 0.000 47.8 � 0.5  -9.8 � 0.6         2.39
+mc:n_sims=100 vs greedy mc:n_sims=100    140 0.142857 0.700 � 0.076 46.1 � 1.6  +4.5 � 1.6       559.09
+mc:n_sims=100 vs greedy        greedy    140 0.142857 0.050 � 0.013 30.3 � 0.4 -17.5 � 1.3         1.82
+mc:n_sims=100 vs random mc:n_sims=100    140 0.142857 0.907 � 0.048 50.8 � 1.6 +15.9 � 1.9       611.88
+mc:n_sims=100 vs random        random    140 0.142857 0.015 � 0.008 24.3 � 0.4 -27.0 � 1.6         0.00
+ mc:n_sims=100 vs tuned mc:n_sims=100    140 0.142857 0.129 � 0.056 44.8 � 1.4 -12.2 � 1.8       613.39
+ mc:n_sims=100 vs tuned         tuned    140 0.142857 0.145 � 0.009 46.2 � 0.5 -10.6 � 0.7         2.17
+       random vs greedy        random    140 0.142857 0.000 � 0.000 17.3 � 1.0 -26.9 � 1.3         0.00
+       random vs greedy        greedy    140 0.142857 0.167 � 0.000 31.6 � 0.4 -11.6 � 0.6         1.63
+random vs mc:n_sims=100        random    140 0.142857 0.000 � 0.000 20.4 � 1.1 -32.2 � 1.4         0.00
+random vs mc:n_sims=100 mc:n_sims=100    140 0.142857 0.167 � 0.000 41.9 � 0.5  -9.9 � 0.6       676.48
+        random vs tuned        random    140 0.142857 0.000 � 0.000 21.9 � 1.1 -36.5 � 1.4         0.00
+        random vs tuned         tuned    140 0.142857 0.167 � 0.000 47.9 � 0.5  -9.6 � 0.6         2.26
+        tuned vs greedy         tuned    140 0.142857 0.764 � 0.071 48.6 � 1.4  +6.7 � 1.7         2.22
+        tuned vs greedy        greedy    140 0.142857 0.039 � 0.012 30.0 � 0.4 -20.0 � 1.2         1.91
+ tuned vs mc:n_sims=100         tuned    140 0.142857 0.150 � 0.059 43.8 � 1.2  -8.6 � 1.5         2.20
+ tuned vs mc:n_sims=100 mc:n_sims=100    140 0.142857 0.142 � 0.010 41.2 � 0.5 -11.0 � 0.7       652.01
+        tuned vs random         tuned    140 0.142857 0.971 � 0.028 55.0 � 1.3 +19.8 � 1.7         2.47
+        tuned vs random        random    140 0.142857 0.005 � 0.005 24.5 � 0.4 -30.5 � 1.4         0.00
+
+saved to results\round_robin_7p
+--- done in 1250s
+=== ALL DONE in 56 min

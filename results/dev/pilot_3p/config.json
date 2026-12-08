@@ -1,0 +1,55 @@
+{
+  "agents": [
+    "random",
+    "greedy",
+    "mc:n_sims=50"
+  ],
+  "mode": "round-robin",
+  "players": 3,
+  "seeds": 30,
+  "seed_set": "dev",
+  "frozen": null,
+  "descriptive": false,
+  "processes": 31,
+  "sides": "random",
+  "log_decisions": true,
+  "out": "results/dev/pilot_3p",
+  "argv": [
+    "scripts/run_tournament.py",
+    "--agents",
+    "random",
+    "greedy",
+    "mc:n_sims=50",
+    "--players",
+    "3",
+    "--seeds",
+    "30",
+    "--seed-set",
+    "dev",
+    "--log-decisions",
+    "--out",
+    "results/dev/pilot_3p"
+  ],
+  "seed_range": [
+    4000000,
+    4000029
+  ],
+  "seconds": 55.4,
+  "provenance": {
+    "created": "2026-12-07 16:29:47 -0800",
+    "git_commit": "d7ea461d57766f535cca008261ae03b0160135c2",
+    "git_source_dirty": true,
+    "source_sha256": "4e09e3a16596161e74f09310c080642faec9ad6362897b5cb44f460cfe315910",
+    "weights": {},
+    "python": "3.14.0",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.0.2",
+      "gymnasium": "1.4.0",
+      "pytest": "9.2.0"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "processor": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD"
+  }
+}

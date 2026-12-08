@@ -1,0 +1,61 @@
+{
+  "weights": {
+    "points": 1.0,
+    "raw_production": 5.293826927120401,
+    "manufactured_production": -0.9443548114492526,
+    "coins": -2.852583343491227,
+    "military_outlook": 2.994841350227161,
+    "wonder_stages": 1.9141212201926376,
+    "science_symbols": -2.428187969476494,
+    "trade_discounts": -1.965927457307146,
+    "chain_prerequisites": 1.2921756580407486
+  },
+  "f_best": 15.083333333333334,
+  "tuning_seed_base": 1000000,
+  "config": {
+    "iters": 150,
+    "games": 20,
+    "opponents": [
+      "random",
+      "greedy"
+    ],
+    "t0": 4.0,
+    "cooling": 0.99,
+    "step": 0.3,
+    "fixed": [
+      "points"
+    ],
+    "start": null,
+    "seed": 0,
+    "processes": 31,
+    "sides": "random",
+    "print_every": 25,
+    "out": "results\\annealing\\grid\\t0=4_cooling=0.99_step=0.3_K=20",
+    "argv": [
+      "scripts/anneal_grid.py",
+      "--out",
+      "results/annealing"
+    ],
+    "seed_range": [
+      1000000,
+      1000019
+    ],
+    "provenance": {
+      "created": "2026-12-07 16:27:24 -0800",
+      "git_commit": "d7ea461d57766f535cca008261ae03b0160135c2",
+      "git_source_dirty": true,
+      "source_sha256": "4e09e3a16596161e74f09310c080642faec9ad6362897b5cb44f460cfe315910",
+      "weights": {},
+      "python": "3.14.0",
+      "packages": {
+        "numpy": "2.5.5",
+        "pandas": "3.0.2",
+        "gymnasium": "1.4.0",
+        "pytest": "9.2.0"
+      },
+      "platform": "Windows-11-10.0.26300-SP0",
+      "machine": "AMD64",
+      "processor": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD"
+    }
+  }
+}

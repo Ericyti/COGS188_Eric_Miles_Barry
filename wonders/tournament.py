@@ -1,7 +1,16 @@
 """Schedules and runs many games.
 
 Fairness: every lineup is played on the same deals (seeds), and each lineup is rotated through every seat, so
-each agent plays every board/deal from every seat. Tuning and evaluation use disjoint seed ranges.
+each agent plays every board/deal from every seat.
+
+Seed protocol: every purpose has its own range of deals (SEED_SETS), so no deal is used for two purposes.
+  tuning      simulated-annealing objective
+  validation  choosing among annealing runs (hyperparameter grid)
+  dev         pilots, the Monte Carlo budget sweep and any other setting choice
+  eval        final comparisons; only after scripts/freeze.py has fixed every setting (run_tournament checks)
+  fairness    engine seat-fairness checks
+  benchmark   controlled timing
+Results produced before December 7, 2026 used seeds 0+ for everything and are superseded (results/superseded).
 """
 import json
 import os
@@ -13,8 +22,29 @@ import pandas as pd
 
 from wonders.simulate import play_game
 
-EVAL_SEED_BASE = 0  # evaluation games use seeds EVAL_SEED_BASE + k
-TUNING_SEED_BASE = 1_000_000  # simulated annealing / parameter tuning uses seeds TUNING_SEED_BASE + k
+SEED_SET_SIZE = 100_000  # no run may use more deals than this from one set
+SEED_SETS = {
+    "tuning": 1_000_000,
+    "validation": 1_100_000,
+    "dev": 4_000_000,
+    "eval": 5_000_000,
+    "fairness": 6_000_000,
+    "benchmark": 7_000_000,
+}
+TUNING_SEED_BASE = SEED_SETS["tuning"]
+VALIDATION_SEED_BASE = SEED_SETS["validation"]
+DEV_SEED_BASE = SEED_SETS["dev"]
+EVAL_SEED_BASE = SEED_SETS["eval"]
+FAIRNESS_SEED_BASE = SEED_SETS["fairness"]
+BENCHMARK_SEED_BASE = SEED_SETS["benchmark"]
+
+
+def seed_set_of(seed):
+    """Name of the seed set a seed belongs to (None if outside every set)."""
+    for name, base in SEED_SETS.items():
+        if base <= seed < base + SEED_SET_SIZE:
+            return name
+    return None
 
 ID_COLUMNS = ["matchup", "game_id", "seed", "rotation", "n_players", "seat", "agent"]
 
@@ -37,8 +67,11 @@ def round_robin_matchups(agents, n_players):
     }
 
 
-def schedule(matchups, n_seeds, seed_base=EVAL_SEED_BASE):
+def schedule(matchups, n_seeds, seed_base=DEV_SEED_BASE):
     """Jobs for every matchup x seed x seat rotation."""
+    if seed_set_of(seed_base) is not None and seed_set_of(seed_base + max(n_seeds, 1) - 1) != seed_set_of(seed_base):
+        raise ValueError("{} deals from {} would run past the end of the {!r} seed set".format(
+            n_seeds, seed_base, seed_set_of(seed_base)))
     jobs = []
     for name, lineup in matchups.items():
         for k in range(n_seeds):
@@ -110,7 +143,7 @@ def _collect(iterator, total, start, progress):
     return out
 
 
-def save(out_dir, players, decisions=None, summary=None, config=None):
+def save(out_dir, players, decisions=None, summary=None, config=None, paired=None):
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     players.to_csv(out_dir / "players.csv", index=False)
@@ -118,6 +151,8 @@ def save(out_dir, players, decisions=None, summary=None, config=None):
         decisions.to_csv(out_dir / "decisions.csv.gz", index=False, compression="gzip")
     if summary is not None:
         summary.to_csv(out_dir / "summary.csv", index=False)
+    if paired is not None:
+        paired.to_csv(out_dir / "paired.csv", index=False)
     if config is not None:
         with open(out_dir / "config.json", "wt", encoding="utf-8") as f:
             json.dump(config, f, indent=2)

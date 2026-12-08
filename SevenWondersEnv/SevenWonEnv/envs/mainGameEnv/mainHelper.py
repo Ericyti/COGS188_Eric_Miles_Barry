@@ -32,14 +32,24 @@ def buildCard(name, color, payResource, getResource):
     return Card(name, color, payResource, getResource)
 
 
+def passDirection(age):
+    """+1 if hands pass to the left neighbour (Ages I and III), -1 if to the right (Age II)."""
+    return 1 if age % 2 == 1 else -1
+
+
 def rotateHand(playerList, age):
+    """Pass every hand to the next player: left in Ages I and III, right in Age II (rulebook p. 5).
+
+    Seat i's left neighbour is seat i-1 and its right neighbour seat i+1 (PlayerClass), so passing left means
+    seat i receives the hand of seat i+1. Fork note: upstream passed the other way in every Age.
+    """
     handList = []
     for i in range(1, len(playerList) + 1):
         handList.append(playerList[i].hand)
-    if age % 2 == 1:
-        handList = handList[-1:] + handList[:-1]
-    else:
+    if passDirection(age) == 1:
         handList = handList[1:] + handList[:1]
+    else:
+        handList = handList[-1:] + handList[:-1]
     for i in range(1, len(playerList) + 1):
         playerList[i].assignHand(handList[i - 1])
 

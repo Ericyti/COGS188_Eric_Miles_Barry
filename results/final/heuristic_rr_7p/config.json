@@ -1,0 +1,243 @@
+{
+  "agents": [
+    "random",
+    "greedy",
+    "tuned"
+  ],
+  "mode": "round-robin",
+  "players": 7,
+  "seeds": 100,
+  "seed_set": "eval",
+  "frozen": {
+    "mc_spec": "mc:n_sims=200",
+    "mc_rule": "highest mean margin in the dev budget sweep among budgets whose time per move in that sweep is at most 1.0 s (ties: smaller budget)",
+    "mc_budget_table": [
+      {
+        "budget": 25,
+        "mc_spec": "mc:n_sims=25",
+        "games": 120,
+        "deals": 30,
+        "win_rate": 0.35833333333333334,
+        "win_rate_lo": 0.27454748238880433,
+        "win_rate_hi": 0.4517656638481058,
+        "mean_margin": -5.033333333333333,
+        "mean_margin_lo": -7.3574747386635035,
+        "mean_margin_hi": -2.7091919280031633,
+        "seconds_per_move": 0.09408079312257653
+      },
+      {
+        "budget": 50,
+        "mc_spec": "mc:n_sims=50",
+        "games": 120,
+        "deals": 30,
+        "win_rate": 0.5583333333333333,
+        "win_rate_lo": 0.46904523091319655,
+        "win_rate_hi": 0.6440025330046214,
+        "mean_margin": 1.75,
+        "mean_margin_lo": -0.2843279586773124,
+        "mean_margin_hi": 3.7843279586773124,
+        "seconds_per_move": 0.1875863843594969
+      },
+      {
+        "budget": 100,
+        "mc_spec": "mc:n_sims=100",
+        "games": 120,
+        "deals": 30,
+        "win_rate": 0.65,
+        "win_rate_lo": 0.5598303271386378,
+        "win_rate_hi": 0.7305874205363074,
+        "mean_margin": 4.416666666666667,
+        "mean_margin_lo": 1.9430079174615673,
+        "mean_margin_hi": 6.890325415871766,
+        "seconds_per_move": 0.384100785624529
+      },
+      {
+        "budget": 200,
+        "mc_spec": "mc:n_sims=200",
+        "games": 120,
+        "deals": 30,
+        "win_rate": 0.8583333333333333,
+        "win_rate_lo": 0.775495869711453,
+        "win_rate_hi": 0.9139952412926039,
+        "mean_margin": 10.275,
+        "mean_margin_lo": 8.590323395983708,
+        "mean_margin_hi": 11.959676604016293,
+        "seconds_per_move": 0.7700986578832456
+      },
+      {
+        "budget": 400,
+        "mc_spec": "mc:n_sims=400",
+        "games": 120,
+        "deals": 30,
+        "win_rate": 0.9416666666666667,
+        "win_rate_lo": 0.8844740796636988,
+        "win_rate_hi": 0.9714589899997798,
+        "mean_margin": 15.091666666666667,
+        "mean_margin_lo": 13.326481781664505,
+        "mean_margin_hi": 16.85685155166883,
+        "seconds_per_move": 1.5556268601261407
+      },
+      {
+        "budget": 800,
+        "mc_spec": "mc:n_sims=800",
+        "games": 120,
+        "deals": 30,
+        "win_rate": 0.9708333333333333,
+        "win_rate_lo": 0.9231885042931902,
+        "win_rate_hi": 0.9892684473291975,
+        "mean_margin": 16.408333333333335,
+        "mean_margin_lo": 14.481503997307337,
+        "mean_margin_hi": 18.335162669359335,
+        "seconds_per_move": 3.1620960837981475
+      }
+    ],
+    "tuned_weights_path": "results/annealing/best_weights.json",
+    "tuned_weights_sha256": "2e0bcf53b45a400f5e1feac93c90211b3c1c15c7f5e994047df6d632ff63cd23",
+    "tuned_selection": {
+      "rule": "highest mean margin on the validation deals among the grid runs",
+      "chosen": "t0=4_cooling=0.99_step=0.3_K=40",
+      "validation_margin": 15.243333333333334,
+      "validation_seed_range": [
+        1100000,
+        1100199
+      ],
+      "opponents": [
+        "random",
+        "greedy"
+      ],
+      "grid": {
+        "t0": [
+          1.0,
+          4.0
+        ],
+        "cooling": [
+          0.95,
+          0.99
+        ],
+        "step": [
+          0.1,
+          0.3
+        ],
+        "games": [
+          20,
+          40
+        ],
+        "iters": 150,
+        "opponents": [
+          "random",
+          "greedy"
+        ],
+        "validation_deals": 200,
+        "seed": 0,
+        "processes": 31,
+        "out": "results/annealing"
+      },
+      "argv": [
+        "scripts/anneal_grid.py",
+        "--out",
+        "results/annealing"
+      ],
+      "seconds": 521.5,
+      "provenance": {
+        "created": "2026-12-07 16:28:48 -0800",
+        "git_commit": "d7ea461d57766f535cca008261ae03b0160135c2",
+        "git_source_dirty": true,
+        "source_sha256": "4e09e3a16596161e74f09310c080642faec9ad6362897b5cb44f460cfe315910",
+        "weights": {},
+        "python": "3.14.0",
+        "packages": {
+          "numpy": "2.5.5",
+          "pandas": "3.0.2",
+          "gymnasium": "1.4.0",
+          "pytest": "9.2.0"
+        },
+        "platform": "Windows-11-10.0.26300-SP0",
+        "machine": "AMD64",
+        "processor": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD"
+      }
+    },
+    "source_sha256": "4e09e3a16596161e74f09310c080642faec9ad6362897b5cb44f460cfe315910",
+    "seed_sets": {
+      "tuning": 1000000,
+      "validation": 1100000,
+      "dev": 4000000,
+      "eval": 5000000,
+      "fairness": 6000000,
+      "benchmark": 7000000
+    },
+    "argv": [
+      "scripts/freeze.py"
+    ],
+    "provenance": {
+      "created": "2026-12-07 16:37:52 -0800",
+      "git_commit": "d7ea461d57766f535cca008261ae03b0160135c2",
+      "git_source_dirty": true,
+      "source_sha256": "4e09e3a16596161e74f09310c080642faec9ad6362897b5cb44f460cfe315910",
+      "weights": {
+        "tuned": {
+          "path": "results/annealing/best_weights.json",
+          "sha256": "2e0bcf53b45a400f5e1feac93c90211b3c1c15c7f5e994047df6d632ff63cd23"
+        }
+      },
+      "python": "3.14.0",
+      "packages": {
+        "numpy": "2.5.5",
+        "pandas": "3.0.2",
+        "gymnasium": "1.4.0",
+        "pytest": "9.2.0"
+      },
+      "platform": "Windows-11-10.0.26300-SP0",
+      "machine": "AMD64",
+      "processor": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD"
+    }
+  },
+  "descriptive": false,
+  "processes": 31,
+  "sides": "random",
+  "log_decisions": false,
+  "out": "results/final/heuristic_rr_7p",
+  "argv": [
+    "scripts/run_tournament.py",
+    "--agents",
+    "random",
+    "greedy",
+    "tuned",
+    "--players",
+    "7",
+    "--seeds",
+    "100",
+    "--seed-set",
+    "eval",
+    "--frozen",
+    "results/FROZEN.json",
+    "--out",
+    "results/final/heuristic_rr_7p"
+  ],
+  "seed_range": [
+    5000000,
+    5000099
+  ],
+  "seconds": 29.2,
+  "provenance": {
+    "created": "2026-12-07 16:39:17 -0800",
+    "git_commit": "d7ea461d57766f535cca008261ae03b0160135c2",
+    "git_source_dirty": true,
+    "source_sha256": "4e09e3a16596161e74f09310c080642faec9ad6362897b5cb44f460cfe315910",
+    "weights": {
+      "tuned": {
+        "path": "results/annealing/best_weights.json",
+        "sha256": "2e0bcf53b45a400f5e1feac93c90211b3c1c15c7f5e994047df6d632ff63cd23"
+      }
+    },
+    "python": "3.14.0",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.0.2",
+      "gymnasium": "1.4.0",
+      "pytest": "9.2.0"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "processor": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD"
+  }
+}

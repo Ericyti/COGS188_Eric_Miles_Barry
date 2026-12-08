@@ -1,0 +1,52 @@
+{
+  "agents": [
+    "random",
+    "greedy"
+  ],
+  "mode": "round-robin",
+  "players": 3,
+  "seeds": 10,
+  "seed_set": "dev",
+  "frozen": null,
+  "descriptive": false,
+  "processes": 31,
+  "sides": "random",
+  "log_decisions": false,
+  "out": "results/dev/first_tournament",
+  "argv": [
+    "scripts/run_tournament.py",
+    "--agents",
+    "random",
+    "greedy",
+    "--players",
+    "3",
+    "--seeds",
+    "10",
+    "--seed-set",
+    "dev",
+    "--out",
+    "results/dev/first_tournament"
+  ],
+  "seed_range": [
+    4000000,
+    4000009
+  ],
+  "seconds": 2.1,
+  "provenance": {
+    "created": "2026-12-07 16:28:51 -0800",
+    "git_commit": "d7ea461d57766f535cca008261ae03b0160135c2",
+    "git_source_dirty": true,
+    "source_sha256": "4e09e3a16596161e74f09310c080642faec9ad6362897b5cb44f460cfe315910",
+    "weights": {},
+    "python": "3.14.0",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.0.2",
+      "gymnasium": "1.4.0",
+      "pytest": "9.2.0"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "processor": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD"
+  }
+}

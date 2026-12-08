@@ -1,0 +1,33 @@
+{
+  "agents": [
+    "mc:n_sims=200",
+    "greedy",
+    "greedy",
+    "greedy"
+  ],
+  "mode": "mixed",
+  "players": 4,
+  "seeds": 30,
+  "seed_base": 0,
+  "processes": 31,
+  "sides": "random",
+  "log_decisions": false,
+  "out": "results/mc_budget/n_sims_200",
+  "argv": [
+    "scripts/run_tournament.py",
+    "--mode",
+    "mixed",
+    "--agents",
+    "mc:n_sims=200",
+    "greedy",
+    "greedy",
+    "greedy",
+    "--players",
+    "4",
+    "--seeds",
+    "30",
+    "--out",
+    "results/mc_budget/n_sims_200"
+  ],
+  "seconds": 55.0
+}

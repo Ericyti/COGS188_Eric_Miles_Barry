@@ -1,0 +1,30 @@
+{
+  "agents": [
+    "random",
+    "greedy",
+    "tuned",
+    "mc:n_sims=100"
+  ],
+  "mode": "round-robin",
+  "players": 7,
+  "seeds": 20,
+  "seed_base": 0,
+  "processes": 31,
+  "sides": "random",
+  "log_decisions": true,
+  "out": null,
+  "argv": [
+    "scripts/run_tournament.py",
+    "--agents",
+    "random",
+    "greedy",
+    "tuned",
+    "mc:n_sims=100",
+    "--players",
+    "7",
+    "--seeds",
+    "20",
+    "--log-decisions"
+  ],
+  "seconds": 1247.4
+}

@@ -48,12 +48,13 @@ import gymnasium as gym
 import numpy as np
 from gymnasium import spaces
 
-from SevenWonEnv.envs.mainGameEnv.mainHelper import filterPlayer, buildCard, rotateHand, battle
+from SevenWonEnv.envs.mainGameEnv.mainHelper import filterPlayer, buildCard, rotateHand, battle, passDirection
 from SevenWonEnv.envs.mainGameEnv.PlayerClass import Player, DISCARD, BUILD, BUILD_FREE, WONDER
 from SevenWonEnv.envs.mainGameEnv.WonderClass import Wonder
 from SevenWonEnv.envs.mainGameEnv.resourceClass import Resource
 from SevenWonEnv.envs.mainGameEnv.cardClass import Card
 from SevenWonEnv.envs.mainGameEnv.stageClass import Stage
+from SevenWonEnv.envs import hiddenInfo
 from SevenWonEnv.envs.mainGameEnv.Personality import (  # noqa: F401  (re-exported for convenience)
     Personality,
     RandomAI,
@@ -175,6 +176,14 @@ class SevenWonderEnv(gym.Env):
         self.turn = 0  # turns completed in the current age (0-6)
         self.done = False
         self.discarded = []
+        # What happened each Age, kept so determinize() can rebuild one seat's knowledge (see _sampleHidden).
+        self.history = {}  # age -> {"turns": [{"packets", "hands", "events"}, ...], "end": {...} or None}
+        # Halicarnassus' looks through the discard pile, in order: {"age", "turn", "seat", "card" (built, public;
+        # None if nothing could be built), "pile" (names it saw; private to it), "built" (its city's names)}
+        self.discardBuilds = []
+        self.packet = {}  # seat -> which dealt hand it holds now, named by the seat it was dealt to
+        self.phase = "choose"  # "resolve" between a turn's moves and the passing of hands
+        self._knowledgeCache = {}
         names = self.rng.sample(WONDER_NAMES, self.player)
         self.playerList = {}
         for seat in range(1, self.player + 1):
@@ -190,8 +199,20 @@ class SevenWonderEnv(gym.Env):
         self.cardShuffled = [self._ageDeck(age, self.rng) for age in (1, 2, 3)]
         for seat in range(1, self.player + 1):
             self.playerList[seat].assignHand(list(self.cardShuffled[0][seat - 1]))
+        self._startAgeHistory()
         for seat, persona in enumerate(self.personalityList, start=1):
             self._assign(seat, persona)
+
+    def _startAgeHistory(self):
+        self.packet = {seat: seat for seat in self.seats()}
+        self.history[self.age] = {"turns": [], "end": None}
+
+    def _rotatePackets(self):
+        """Move packet labels exactly like rotateHand moves the hands."""
+        seats = list(self.seats())
+        held = [self.packet[seat] for seat in seats]
+        held = held[1:] + held[:1] if passDirection(self.age) == 1 else held[-1:] + held[:-1]
+        self.packet = dict(zip(seats, held))
 
     def _assign(self, seat, persona):
         if hasattr(persona, "reseed"):
@@ -354,13 +375,22 @@ class SevenWonderEnv(gym.Env):
         """End of an Age: Babylon B (once built) plays its last card; everyone else's last card is discarded."""
         for seat in self.seats():
             p = self.playerList[seat]
+        hands = {seat: list(self.playerList[seat].hand) for seat in self.seats()}
+        events = {}
+        for seat in self.seats():
+            p = self.playerList[seat]
             if "playSeventhCard" in p.endAgeEffect and p.hand:
                 pick = self._choose(chooser, seat, self.options(seat), "seventh_card")
                 self._resolve({seat: pick})
+                events[seat] = (pick.action, pick.card)
         for seat in self.seats():
             p = self.playerList[seat]
+            for card in p.hand:
+                events[seat] = (DISCARD, card)
             self.discarded.extend(p.hand)
             p.assignHand([])
+        record = {"packets": dict(self.packet), "hands": hands, "events": events}
+        self.history.setdefault(self.age, {"turns": [], "end": None})["end"] = record
 
     def _discardBuilds(self, chooser):
         """Halicarnassus: at the end of the turn a stage with this effect was built, build a discarded card free."""
@@ -369,14 +399,19 @@ class SevenWonderEnv(gym.Env):
             if p.endTurnEffect != "buildDiscarded":
                 continue
             p.endTurnEffect = None
+            entry = {"age": self.age, "turn": self.turn, "seat": seat, "card": None,
+                     "pile": [card.name for card in self.discarded], "built": sorted(c.name for c in p.card)}
             seen, options = set(), []
             for card in self.discarded:
                 if card.name not in seen and not p.cardExist(card.name):
                     seen.add(card.name)
                     options.append(Option(card, 0, 0, BUILD))
             if not options:
+                self.discardBuilds.append(entry)  # looked, found nothing to build (public)
                 continue
             pick = self._choose(chooser, seat, options, "discard_build")
+            entry["card"] = pick.card
+            self.discardBuilds.append(entry)
             self.discarded.remove(pick.card)
             p.hand.append(pick.card)
             self._resolve({seat: pick}, pay=False)
@@ -394,6 +429,7 @@ class SevenWonderEnv(gym.Env):
             p.assignHand(list(self.cardShuffled[self.age - 1][seat - 1]))
             if "freeStructure" in p.endAgeEffect:
                 p.freeStructure = True
+        self._startAgeHistory()
 
     def play_turn(self, chooser=None):
         """Play one simultaneous turn.
@@ -406,8 +442,14 @@ class SevenWonderEnv(gym.Env):
             raise RuntimeError("the game is over; call reset()")
         chooser = chooser or self._ask
         options = {seat: self.options(seat) for seat in self.seats()}
+        packets = dict(self.packet)
+        hands = {seat: list(self.playerList[seat].hand) for seat in self.seats()}
         picks = {seat: self._choose(chooser, seat, options[seat], "turn") for seat in self.seats()}
         self._resolve(picks)
+        self.history.setdefault(self.age, {"turns": [], "end": None})["turns"].append(
+            {"packets": packets, "hands": hands, "events": {seat: (pick.action, pick.card) for seat, pick in picks.items()}}
+        )
+        self.phase = "resolve"
         self.turn += 1
         lastTurn = self.turn == TURNS_PER_AGE
         if lastTurn:
@@ -417,6 +459,8 @@ class SevenWonderEnv(gym.Env):
             self._endAge()
         else:
             rotateHand(self.playerList, self.age)
+            self._rotatePackets()
+        self.phase = "choose"
 
     def play_game(self, chooser=None):
         """Play turns until the game ends; returns results()."""
@@ -449,6 +493,10 @@ class SevenWonderEnv(gym.Env):
         memo = {id(self.action_space): self.action_space, id(self.observation_space): self.observation_space}
         for persona in self.personalityList:
             memo[id(persona)] = persona
+        # Past turn records are never changed, so the copy can share them (only the lists are new).
+        history = self.history
+        memo[id(history)] = {age: {"turns": list(rec["turns"]), "end": rec["end"]} for age, rec in history.items()}
+        memo[id(self._knowledgeCache)] = {}
         hook, self.decision_hook = self.decision_hook, None
         try:
             return copy.deepcopy(self, memo)
@@ -456,26 +504,62 @@ class SevenWonderEnv(gym.Env):
             self.decision_hook = hook
 
     def determinize(self, seat, rng=None):
-        """Copy of the game where everything `seat` cannot see is re-sampled.
+        """Copy of the game where everything `seat` cannot see is re-sampled from what `seat` knows.
 
-        Opponents' current hands are pooled and re-dealt (same sizes), and decks for future Ages are rebuilt
-        and reshuffled (including which guilds appear). `seat`'s own hand and all public boards are kept.
+        Opponents' hands, face-down moves and discards, the dealt decks and (in Age III) which guilds are in the
+        game are re-drawn by hiddenInfo.sampleWorld, which reads only `seat`'s own observations, so two games
+        that look the same to `seat` give the same sample for the same rng. Decks for future Ages are rebuilt.
+        `seat`'s own hand, every public board and every public record are kept. The sample is rejected (raises
+        InconsistentWorld) unless hiddenInfo.checkWorld finds it physically possible and `seat`'s view of it
+        equals its view of the real game.
         """
         rng = rng or random.Random()
         sim = self.clone()
-        others = [s for s in sim.seats() if s != seat]
-        pool = [card for s in others for card in sim.playerList[s].hand]
-        pool.sort(key=lambda card: (card.name, card.color))  # result depends only on WHICH cards are hidden
-        rng.shuffle(pool)
-        start = 0
-        for s in others:
-            size = len(sim.playerList[s].hand)
-            sim.playerList[s].assignHand(pool[start : start + size])
-            start += size
+        if hiddenInfo.recordComplete(self):
+            kn = self._knowledge(seat)
+            hiddenInfo.applyWorld(self, sim, kn, hiddenInfo.sampleWorld(kn, rng))
+            problems = hiddenInfo.checkWorld(sim)
+            if not problems and hiddenInfo.seatView(sim, seat) != hiddenInfo.seatView(self, seat):
+                problems = ["the sample looks different to seat {}".format(seat)]
+            if problems:
+                raise hiddenInfo.InconsistentWorld("invalid sample: " + "; ".join(problems[:5]))
+        else:  # hand-made position (tests): only the seat's hand and the cities are known
+            hands, discarded = hiddenInfo.sampleFallback(self, seat, rng)
+            for s, cards in hands.items():
+                sim.playerList[s].assignHand(cards)
+            sim.discarded = discarded
+            sim.history, sim.discardBuilds = {}, []
         for age in range(sim.age + 1, 4):
             sim.cardShuffled[age - 1] = sim._ageDeck(age, rng)
         sim.rng = random.Random(rng.random())
         return sim
+
+    def _knowledge(self, seat):
+        """hiddenInfo.Knowledge for `seat`, cached while the position does not change."""
+        key = (
+            seat, self.age, self.turn, self.phase, self.done, len(self.discardBuilds), len(self.discarded),
+            tuple((age, len(rec["turns"]), rec["end"] is not None) for age, rec in sorted(self.history.items())),
+            tuple(c.name for c in self.playerList[seat].hand),
+            tuple(len(self.playerList[s].hand) for s in self.seats()),
+        )
+        cached = self._knowledgeCache.get(seat)
+        if cached is None or cached[0] != key:
+            cached = (key, hiddenInfo.Knowledge(self, seat))
+            self._knowledgeCache[seat] = cached
+        return cached[1]
+
+    def check(self):
+        """Physical problems with this game's record (hiddenInfo.checkWorld); [] for a valid game."""
+        return hiddenInfo.checkWorld(self)
+
+    # ------------------------------------------------------------------ hidden information
+    def _deckCards(self, age):
+        """(non-guild cards, guild cards) in `age`'s deck for this player count (guilds: all 10 candidates)."""
+        cards, guilds = [], []
+        for count in range(3, self.player + 1):
+            for color, cardList in CARD_OBJECTS[age][count].items():
+                (guilds if color == "purple" else cards).extend(cardList)
+        return cards, guilds
 
     def preview(self, seat, option, kind="turn"):
         """Copy of the game with only `seat`'s option resolved (other players' simultaneous moves are unknown).

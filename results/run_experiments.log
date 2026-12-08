@@ -1,0 +1,1294 @@
+=== 2026-12-07 16:19:46  stages: tests engine annealing dev freeze final benchmark
+--- [tests 1/1] python -m pytest -q -p no:cacheprovider tests
+........................................................................ [ 92%]
+......                                                                   [100%]
+78 passed in 12.52s
+--- done in 13s
+--- [engine 1/1] python scripts/check_fairness.py --players 3 4 5 6 7 --seeds 3000 --out results/engine/fairness_random.csv
+  750/15000 games  2s elapsed, ~38s left
+  1500/15000 games  2s elapsed, ~20s left
+  2250/15000 games  2s elapsed, ~13s left
+  3000/15000 games  2s elapsed, ~10s left
+  3750/15000 games  3s elapsed, ~8s left
+  4500/15000 games  3s elapsed, ~6s left
+  5250/15000 games  3s elapsed, ~5s left
+  6000/15000 games  3s elapsed, ~4s left
+  6750/15000 games  3s elapsed, ~4s left
+  7500/15000 games  3s elapsed, ~3s left
+  8250/15000 games  4s elapsed, ~3s left
+  9000/15000 games  4s elapsed, ~2s left
+  9750/15000 games  4s elapsed, ~2s left
+  10500/15000 games  4s elapsed, ~2s left
+  11250/15000 games  4s elapsed, ~1s left
+  12000/15000 games  5s elapsed, ~1s left
+  12750/15000 games  5s elapsed, ~1s left
+  13500/15000 games  5s elapsed, ~1s left
+  14250/15000 games  5s elapsed, ~0s left
+  15000/15000 games  5s elapsed, ~0s left
+ n_players  seat  games  win_rate  win_rate_lo  win_rate_hi  chance  inside_95ci  win_rate_lo_bonferroni  win_rate_hi_bonferroni  inside_bonferroni
+         3     1   3000    0.3235       0.3070       0.3405  0.3333         True                  0.3034                  0.3443               True
+         3     2   3000    0.3457       0.3289       0.3629  0.3333         True                  0.3252                  0.3667               True
+         3     3   3000    0.3308       0.3142       0.3479  0.3333         True                  0.3106                  0.3517               True
+         4     1   3000    0.2470       0.2319       0.2627  0.2500         True                  0.2279                  0.2672               True
+         4     2   3000    0.2500       0.2348       0.2658  0.2500         True                  0.2308                  0.2703               True
+         4     3   3000    0.2515       0.2363       0.2673  0.2500         True                  0.2322                  0.2718               True
+         4     4   3000    0.2515       0.2363       0.2673  0.2500         True                  0.2322                  0.2718               True
+         5     1   3000    0.1927       0.1790       0.2072  0.2000         True                  0.1748                  0.2119               True
+         5     2   3000    0.2153       0.2010       0.2304  0.2000        False                  0.1966                  0.2353               True
+         5     3   3000    0.2040       0.1900       0.2188  0.2000         True                  0.1857                  0.2236               True
+         5     4   3000    0.1852       0.1717       0.1995  0.2000        False                  0.1676                  0.2041               True
+         5     5   3000    0.2028       0.1888       0.2176  0.2000         True                  0.1846                  0.2224               True
+         6     1   3000    0.1573       0.1447       0.1708  0.1667         True                  0.1406                  0.1757               True
+         6     2   3000    0.1705       0.1575       0.1844  0.1667         True                  0.1532                  0.1894               True
+         6     3   3000    0.1822       0.1688       0.1964  0.1667        False                  0.1643                  0.2015               True
+         6     4   3000    0.1577       0.1451       0.1711  0.1667         True                  0.1409                  0.1760               True
+         6     5   3000    0.1785       0.1652       0.1926  0.1667         True                  0.1608                  0.1977               True
+         6     6   3000    0.1538       0.1414       0.1672  0.1667         True                  0.1373                  0.1720               True
+         7     1   3000    0.1390       0.1271       0.1518  0.1429         True                  0.1229                  0.1569               True
+         7     2   3000    0.1482       0.1359       0.1613  0.1429         True                  0.1316                  0.1665               True
+         7     3   3000    0.1378       0.1260       0.1506  0.1429         True                  0.1218                  0.1556               True
+         7     4   3000    0.1360       0.1242       0.1487  0.1429         True                  0.1200                  0.1537               True
+         7     5   3000    0.1392       0.1272       0.1520  0.1429         True                  0.1230                  0.1570               True
+         7     6   3000    0.1565       0.1439       0.1699  0.1429        False                  0.1395                  0.1752               True
+         7     7   3000    0.1433       0.1313       0.1563  0.1429         True                  0.1270                  0.1614               True
+
+4 of 25 seats outside their unadjusted 95% interval; 0 outside the Bonferroni-adjusted one
+
+Chi-square test of equal seat win shares:
+ n_players  games    chi2  df  p_value
+         3   3000  2.2955   2   0.3174
+         4   3000  0.1620   3   0.9835
+         5   3000  7.9942   4   0.0918
+         6   3000 13.1000   5   0.0225
+         7   3000  6.6213   6   0.3573
+--- done in 7s
+--- [annealing 1/1] python scripts/anneal_grid.py --out results/annealing
+=== [1/16] t0=1_cooling=0.95_step=0.1_K=20
+tuning ['raw_production', 'manufactured_production', 'coins', 'military_outlook', 'wonder_stages', 'science_symbols', 'trade_discounts', 'chain_prerequisites'] at 3 players: 20 tuning deals x 3 rotations per evaluation
+iter   0  f(start) = +0.33
+iter  25  T=0.292  f(candidate)=+14.52  f(current)=+14.52  best=+14.52  accept  (5s)
+iter  50  T=0.081  f(candidate)=+15.47  f(current)=+15.67  best=+15.67  reject  (9s)
+iter  75  T=0.022  f(candidate)=+16.83  f(current)=+16.83  best=+16.83  accept  (12s)
+iter 100  T=0.006  f(candidate)=+16.63  f(current)=+16.83  best=+16.83  reject  (15s)
+iter 125  T=0.002  f(candidate)=+16.50  f(current)=+17.23  best=+17.23  reject  (19s)
+iter 150  T=0.000  f(candidate)=+17.07  f(current)=+17.65  best=+17.65  reject  (22s)
+best f = +17.65 on the tuning deals; weights saved to results\annealing\grid\t0=1_cooling=0.95_step=0.1_K=20\best_weights.json
+=== [2/16] t0=1_cooling=0.95_step=0.1_K=40
+tuning ['raw_production', 'manufactured_production', 'coins', 'military_outlook', 'wonder_stages', 'science_symbols', 'trade_discounts', 'chain_prerequisites'] at 3 players: 40 tuning deals x 3 rotations per evaluation
+iter   0  f(start) = +0.10
+iter  25  T=0.292  f(candidate)=+15.67  f(current)=+15.67  best=+15.67  accept  (8s)
+iter  50  T=0.081  f(candidate)=+16.38  f(current)=+17.01  best=+17.01  reject  (14s)
+iter  75  T=0.022  f(candidate)=+16.62  f(current)=+16.98  best=+17.01  reject  (21s)
+iter 100  T=0.006  f(candidate)=+16.46  f(current)=+16.98  best=+17.01  reject  (27s)
+iter 125  T=0.002  f(candidate)=+15.36  f(current)=+17.21  best=+17.21  reject  (34s)
+iter 150  T=0.000  f(candidate)=+16.53  f(current)=+17.21  best=+17.21  reject  (40s)
+best f = +17.21 on the tuning deals; weights saved to results\annealing\grid\t0=1_cooling=0.95_step=0.1_K=40\best_weights.json
+=== [3/16] t0=1_cooling=0.95_step=0.3_K=20
+tuning ['raw_production', 'manufactured_production', 'coins', 'military_outlook', 'wonder_stages', 'science_symbols', 'trade_discounts', 'chain_prerequisites'] at 3 players: 20 tuning deals x 3 rotations per evaluation
+iter   0  f(start) = +0.33
+iter  25  T=0.292  f(candidate)=+16.45  f(current)=+16.45  best=+16.45  accept  (6s)
+iter  50  T=0.081  f(candidate)=+16.33  f(current)=+16.83  best=+16.87  reject  (9s)
+iter  75  T=0.022  f(candidate)=+17.30  f(current)=+17.50  best=+17.50  reject  (13s)
+iter 100  T=0.006  f(candidate)=+17.02  f(current)=+17.65  best=+17.65  reject  (17s)
+iter 125  T=0.002  f(candidate)=+15.57  f(current)=+17.65  best=+17.65  reject  (20s)
+iter 150  T=0.000  f(candidate)=+16.87  f(current)=+17.85  best=+17.85  reject  (24s)
+best f = +17.85 on the tuning deals; weights saved to results\annealing\grid\t0=1_cooling=0.95_step=0.3_K=20\best_weights.json
+=== [4/16] t0=1_cooling=0.95_step=0.3_K=40
+tuning ['raw_production', 'manufactured_production', 'coins', 'military_outlook', 'wonder_stages', 'science_symbols', 'trade_discounts', 'chain_prerequisites'] at 3 players: 40 tuning deals x 3 rotations per evaluation
+iter   0  f(start) = +0.10
+iter  25  T=0.292  f(candidate)=+14.99  f(current)=+15.74  best=+16.27  reject  (9s)
+iter  50  T=0.081  f(candidate)=+16.27  f(current)=+16.27  best=+16.27  accept  (16s)
+iter  75  T=0.022  f(candidate)=+16.06  f(current)=+17.35  best=+17.35  reject  (22s)
+iter 100  T=0.006  f(candidate)=+16.58  f(current)=+17.35  best=+17.35  reject  (29s)
+iter 125  T=0.002  f(candidate)=+16.72  f(current)=+17.35  best=+17.35  reject  (35s)
+iter 150  T=0.000  f(candidate)=+15.83  f(current)=+17.35  best=+17.35  reject  (42s)
+best f = +17.35 on the tuning deals; weights saved to results\annealing\grid\t0=1_cooling=0.95_step=0.3_K=40\best_weights.json
+=== [5/16] t0=1_cooling=0.99_step=0.1_K=20
+tuning ['raw_production', 'manufactured_production', 'coins', 'military_outlook', 'wonder_stages', 'science_symbols', 'trade_discounts', 'chain_prerequisites'] at 3 players: 20 tuning deals x 3 rotations per evaluation
+iter   0  f(start) = +0.33
+iter  25  T=0.786  f(candidate)=+13.88  f(current)=+14.45  best=+14.45  reject  (5s)
+iter  50  T=0.611  f(candidate)=+13.97  f(current)=+13.97  best=+15.83  accept  (9s)
+iter  75  T=0.475  f(candidate)=+14.43  f(current)=+15.25  best=+15.83  reject  (13s)
+iter 100  T=0.370  f(candidate)=+15.37  f(current)=+15.37  best=+15.83  accept  (16s)
+iter 125  T=0.288  f(candidate)=+15.10  f(current)=+16.12  best=+16.12  reject  (19s)
+iter 150  T=0.224  f(candidate)=+15.50  f(current)=+15.85  best=+16.12  reject  (23s)
+best f = +16.12 on the tuning deals; weights saved to results\annealing\grid\t0=1_cooling=0.99_step=0.1_K=20\best_weights.json
+=== [6/16] t0=1_cooling=0.99_step=0.1_K=40
+tuning ['raw_production', 'manufactured_production', 'coins', 'military_outlook', 'wonder_stages', 'science_symbols', 'trade_discounts', 'chain_prerequisites'] at 3 players: 40 tuning deals x 3 rotations per evaluation
+iter   0  f(start) = +0.10
+iter  25  T=0.786  f(candidate)=+15.67  f(current)=+15.67  best=+15.67  accept  (8s)
+iter  50  T=0.611  f(candidate)=+15.63  f(current)=+15.63  best=+16.51  accept  (14s)
+iter  75  T=0.475  f(candidate)=+14.93  f(current)=+15.92  best=+16.51  reject  (20s)
+iter 100  T=0.370  f(candidate)=+15.19  f(current)=+15.78  best=+16.51  reject  (26s)
+iter 125  T=0.288  f(candidate)=+15.92  f(current)=+16.08  best=+16.51  reject  (32s)
+iter 150  T=0.224  f(candidate)=+15.62  f(current)=+15.62  best=+16.51  accept  (38s)
+best f = +16.51 on the tuning deals; weights saved to results\annealing\grid\t0=1_cooling=0.99_step=0.1_K=40\best_weights.json
+=== [7/16] t0=1_cooling=0.99_step=0.3_K=20
+tuning ['raw_production', 'manufactured_production', 'coins', 'military_outlook', 'wonder_stages', 'science_symbols', 'trade_discounts', 'chain_prerequisites'] at 3 players: 20 tuning deals x 3 rotations per evaluation
+iter   0  f(start) = +0.33
+iter  25  T=0.786  f(candidate)=+16.27  f(current)=+16.27  best=+16.48  accept  (5s)
+iter  50  T=0.611  f(candidate)=+16.68  f(current)=+16.68  best=+16.73  accept  (9s)
+iter  75  T=0.475  f(candidate)=+16.15  f(current)=+16.15  best=+16.73  accept  (12s)
+iter 100  T=0.370  f(candidate)=+17.43  f(current)=+17.88  best=+17.88  reject  (16s)
+iter 125  T=0.288  f(candidate)=+16.75  f(current)=+17.45  best=+17.98  reject  (19s)
+iter 150  T=0.224  f(candidate)=+16.80  f(current)=+17.65  best=+17.98  reject  (22s)
+best f = +17.98 on the tuning deals; weights saved to results\annealing\grid\t0=1_cooling=0.99_step=0.3_K=20\best_weights.json
+=== [8/16] t0=1_cooling=0.99_step=0.3_K=40
+tuning ['raw_production', 'manufactured_production', 'coins', 'military_outlook', 'wonder_stages', 'science_symbols', 'trade_discounts', 'chain_prerequisites'] at 3 players: 40 tuning deals x 3 rotations per evaluation
+iter   0  f(start) = +0.10
+iter  25  T=0.786  f(candidate)=+13.93  f(current)=+16.52  best=+16.52  reject  (8s)
+iter  50  T=0.611  f(candidate)=+15.82  f(current)=+15.82  best=+16.52  accept  (14s)
+iter  75  T=0.475  f(candidate)=+14.07  f(current)=+16.23  best=+16.52  reject  (20s)
+iter 100  T=0.370  f(candidate)=+15.05  f(current)=+15.05  best=+16.52  accept  (27s)
+iter 125  T=0.288  f(candidate)=+16.37  f(current)=+16.83  best=+16.83  reject  (33s)
+iter 150  T=0.224  f(candidate)=+16.32  f(current)=+16.99  best=+16.99  reject  (39s)
+best f = +16.99 on the tuning deals; weights saved to results\annealing\grid\t0=1_cooling=0.99_step=0.3_K=40\best_weights.json
+=== [9/16] t0=4_cooling=0.95_step=0.1_K=20
+tuning ['raw_production', 'manufactured_production', 'coins', 'military_outlook', 'wonder_stages', 'science_symbols', 'trade_discounts', 'chain_prerequisites'] at 3 players: 20 tuning deals x 3 rotations per evaluation
+iter   0  f(start) = +0.33
+iter  25  T=1.168  f(candidate)=+13.38  f(current)=+13.38  best=+13.38  accept  (5s)
+iter  50  T=0.324  f(candidate)=+11.52  f(current)=+11.52  best=+13.38  accept  (9s)
+iter  75  T=0.090  f(candidate)=+16.00  f(current)=+16.27  best=+16.27  reject  (12s)
+iter 100  T=0.025  f(candidate)=+16.65  f(current)=+16.80  best=+16.80  reject  (16s)
+iter 125  T=0.007  f(candidate)=+15.67  f(current)=+17.32  best=+17.32  reject  (19s)
+iter 150  T=0.002  f(candidate)=+13.23  f(current)=+17.42  best=+17.42  reject  (23s)
+best f = +17.42 on the tuning deals; weights saved to results\annealing\grid\t0=4_cooling=0.95_step=0.1_K=20\best_weights.json
+=== [10/16] t0=4_cooling=0.95_step=0.1_K=40
+tuning ['raw_production', 'manufactured_production', 'coins', 'military_outlook', 'wonder_stages', 'science_symbols', 'trade_discounts', 'chain_prerequisites'] at 3 players: 40 tuning deals x 3 rotations per evaluation
+iter   0  f(start) = +0.10
+iter  25  T=1.168  f(candidate)=+14.53  f(current)=+14.53  best=+14.96  accept  (8s)
+iter  50  T=0.324  f(candidate)=+15.58  f(current)=+15.58  best=+16.07  accept  (14s)
+iter  75  T=0.090  f(candidate)=+15.83  f(current)=+16.11  best=+16.22  reject  (20s)
+iter 100  T=0.025  f(candidate)=+16.09  f(current)=+16.23  best=+16.23  reject  (26s)
+iter 125  T=0.007  f(candidate)=+15.38  f(current)=+16.44  best=+16.44  reject  (33s)
+iter 150  T=0.002  f(candidate)=+16.12  f(current)=+16.60  best=+16.60  reject  (39s)
+best f = +16.60 on the tuning deals; weights saved to results\annealing\grid\t0=4_cooling=0.95_step=0.1_K=40\best_weights.json
+=== [11/16] t0=4_cooling=0.95_step=0.3_K=20
+tuning ['raw_production', 'manufactured_production', 'coins', 'military_outlook', 'wonder_stages', 'science_symbols', 'trade_discounts', 'chain_prerequisites'] at 3 players: 20 tuning deals x 3 rotations per evaluation
+iter   0  f(start) = +0.33
+iter  25  T=1.168  f(candidate)=+14.92  f(current)=+14.92  best=+15.87  accept  (5s)
+iter  50  T=0.324  f(candidate)=+14.72  f(current)=+14.72  best=+15.98  accept  (9s)
+iter  75  T=0.090  f(candidate)=+15.43  f(current)=+16.73  best=+16.73  reject  (12s)
+iter 100  T=0.025  f(candidate)=+16.23  f(current)=+16.67  best=+16.73  reject  (16s)
+iter 125  T=0.007  f(candidate)=+15.87  f(current)=+17.10  best=+17.10  reject  (19s)
+iter 150  T=0.002  f(candidate)=+15.87  f(current)=+17.12  best=+17.12  reject  (22s)
+best f = +17.12 on the tuning deals; weights saved to results\annealing\grid\t0=4_cooling=0.95_step=0.3_K=20\best_weights.json
+=== [12/16] t0=4_cooling=0.95_step=0.3_K=40
+tuning ['raw_production', 'manufactured_production', 'coins', 'military_outlook', 'wonder_stages', 'science_symbols', 'trade_discounts', 'chain_prerequisites'] at 3 players: 40 tuning deals x 3 rotations per evaluation
+iter   0  f(start) = +0.10
+iter  25  T=1.168  f(candidate)=+15.32  f(current)=+15.81  best=+15.96  reject  (8s)
+iter  50  T=0.324  f(candidate)=+15.77  f(current)=+15.77  best=+16.22  accept  (14s)
+iter  75  T=0.090  f(candidate)=+14.43  f(current)=+16.29  best=+16.59  reject  (20s)
+iter 100  T=0.025  f(candidate)=+15.84  f(current)=+16.29  best=+16.59  reject  (27s)
+iter 125  T=0.007  f(candidate)=+15.02  f(current)=+16.29  best=+16.59  reject  (33s)
+iter 150  T=0.002  f(candidate)=+14.93  f(current)=+16.29  best=+16.59  reject  (39s)
+best f = +16.59 on the tuning deals; weights saved to results\annealing\grid\t0=4_cooling=0.95_step=0.3_K=40\best_weights.json
+=== [13/16] t0=4_cooling=0.99_step=0.1_K=20
+tuning ['raw_production', 'manufactured_production', 'coins', 'military_outlook', 'wonder_stages', 'science_symbols', 'trade_discounts', 'chain_prerequisites'] at 3 players: 20 tuning deals x 3 rotations per evaluation
+iter   0  f(start) = +0.33
+iter  25  T=3.143  f(candidate)=+12.98  f(current)=+12.98  best=+13.00  accept  (5s)
+iter  50  T=2.444  f(candidate)=+16.18  f(current)=+16.18  best=+16.65  accept  (8s)
+iter  75  T=1.901  f(candidate)=+13.63  f(current)=+16.17  best=+16.90  reject  (12s)
+iter 100  T=1.479  f(candidate)=+15.40  f(current)=+15.40  best=+16.90  accept  (15s)
+iter 125  T=1.150  f(candidate)=+14.38  f(current)=+14.38  best=+16.90  accept  (19s)
+iter 150  T=0.895  f(candidate)=+14.45  f(current)=+14.45  best=+16.90  accept  (22s)
+best f = +16.90 on the tuning deals; weights saved to results\annealing\grid\t0=4_cooling=0.99_step=0.1_K=20\best_weights.json
+=== [14/16] t0=4_cooling=0.99_step=0.1_K=40
+tuning ['raw_production', 'manufactured_production', 'coins', 'military_outlook', 'wonder_stages', 'science_symbols', 'trade_discounts', 'chain_prerequisites'] at 3 players: 40 tuning deals x 3 rotations per evaluation
+iter   0  f(start) = +0.10
+iter  25  T=3.143  f(candidate)=+13.57  f(current)=+13.57  best=+13.57  accept  (8s)
+iter  50  T=2.444  f(candidate)=+13.87  f(current)=+13.87  best=+15.16  accept  (14s)
+iter  75  T=1.901  f(candidate)=+15.94  f(current)=+15.94  best=+16.07  accept  (20s)
+iter 100  T=1.479  f(candidate)=+16.64  f(current)=+16.64  best=+17.23  accept  (26s)
+iter 125  T=1.150  f(candidate)=+14.63  f(current)=+14.63  best=+17.23  accept  (32s)
+iter 150  T=0.895  f(candidate)=+13.99  f(current)=+13.99  best=+17.23  accept  (38s)
+best f = +17.23 on the tuning deals; weights saved to results\annealing\grid\t0=4_cooling=0.99_step=0.1_K=40\best_weights.json
+=== [15/16] t0=4_cooling=0.99_step=0.3_K=20
+tuning ['raw_production', 'manufactured_production', 'coins', 'military_outlook', 'wonder_stages', 'science_symbols', 'trade_discounts', 'chain_prerequisites'] at 3 players: 20 tuning deals x 3 rotations per evaluation
+iter   0  f(start) = +0.33
+iter  25  T=3.143  f(candidate)=+8.95  f(current)=+8.95  best=+12.43  accept  (5s)
+iter  50  T=2.444  f(candidate)=+1.15  f(current)=+7.87  best=+14.35  reject  (9s)
+iter  75  T=1.901  f(candidate)=+14.98  f(current)=+14.98  best=+14.98  accept  (12s)
+iter 100  T=1.479  f(candidate)=+13.30  f(current)=+13.30  best=+15.08  accept  (16s)
+iter 125  T=1.150  f(candidate)=+4.38  f(current)=+13.73  best=+15.08  reject  (20s)
+iter 150  T=0.895  f(candidate)=+13.17  f(current)=+13.17  best=+15.08  accept  (23s)
+best f = +15.08 on the tuning deals; weights saved to results\annealing\grid\t0=4_cooling=0.99_step=0.3_K=20\best_weights.json
+=== [16/16] t0=4_cooling=0.99_step=0.3_K=40
+tuning ['raw_production', 'manufactured_production', 'coins', 'military_outlook', 'wonder_stages', 'science_symbols', 'trade_discounts', 'chain_prerequisites'] at 3 players: 40 tuning deals x 3 rotations per evaluation
+iter   0  f(start) = +0.10
+iter  25  T=3.143  f(candidate)=+15.32  f(current)=+15.38  best=+15.96  reject  (8s)
+iter  50  T=2.444  f(candidate)=+14.43  f(current)=+14.43  best=+15.96  accept  (15s)
+iter  75  T=1.901  f(candidate)=+15.97  f(current)=+15.97  best=+16.95  accept  (21s)
+iter 100  T=1.479  f(candidate)=+14.18  f(current)=+15.87  best=+16.95  reject  (27s)
+iter 125  T=1.150  f(candidate)=+15.73  f(current)=+15.73  best=+16.95  accept  (33s)
+iter 150  T=0.895  f(candidate)=+15.88  f(current)=+15.88  best=+16.95  accept  (39s)
+best f = +16.95 on the tuning deals; weights saved to results\annealing\grid\t0=4_cooling=0.99_step=0.3_K=40\best_weights.json
+=== validation: 17 candidates x 200 deals x 3 rotations
+  510/10200 games  4s elapsed, ~78s left
+  1020/10200 games  4s elapsed, ~39s left
+  1530/10200 games  6s elapsed, ~36s left
+  2040/10200 games  7s elapsed, ~26s left
+  2550/10200 games  8s elapsed, ~25s left
+  3060/10200 games  9s elapsed, ~20s left
+  3570/10200 games  9s elapsed, ~17s left
+  4080/10200 games  11s elapsed, ~16s left
+  4590/10200 games  11s elapsed, ~14s left
+  5100/10200 games  13s elapsed, ~13s left
+  5610/10200 games  13s elapsed, ~11s left
+  6120/10200 games  14s elapsed, ~9s left
+  6630/10200 games  16s elapsed, ~8s left
+  7140/10200 games  16s elapsed, ~7s left
+  7650/10200 games  17s elapsed, ~6s left
+  8160/10200 games  18s elapsed, ~4s left
+  8670/10200 games  19s elapsed, ~3s left
+  9180/10200 games  20s elapsed, ~2s left
+  9690/10200 games  20s elapsed, ~1s left
+  10200/10200 games  21s elapsed, ~0s left
+                          label  tuning_f_best  validation_margin  validation_margin_lo  validation_margin_hi  validation_win_rate
+t0=1_cooling=0.95_step=0.1_K=20         +17.65             +15.15                +14.32                +15.98                +0.90
+t0=1_cooling=0.95_step=0.1_K=40         +17.21             +14.03                +13.13                +14.92                +0.90
+t0=1_cooling=0.95_step=0.3_K=20         +17.85             +14.38                +13.57                +15.20                +0.90
+t0=1_cooling=0.95_step=0.3_K=40         +17.35             +14.48                +13.61                +15.35                +0.92
+t0=1_cooling=0.99_step=0.1_K=20         +16.12             +13.94                +13.09                +14.79                +0.89
+t0=1_cooling=0.99_step=0.1_K=40         +16.51             +14.02                +13.14                +14.90                +0.90
+t0=1_cooling=0.99_step=0.3_K=20         +17.98             +14.53                +13.68                +15.38                +0.91
+t0=1_cooling=0.99_step=0.3_K=40         +16.99             +14.23                +13.42                +15.03                +0.91
+t0=4_cooling=0.95_step=0.1_K=20         +17.42             +13.53                +12.61                +14.45                +0.89
+t0=4_cooling=0.95_step=0.1_K=40         +16.60             +14.04                +13.17                +14.91                +0.89
+t0=4_cooling=0.95_step=0.3_K=20         +17.12             +13.24                +12.40                +14.08                +0.88
+t0=4_cooling=0.95_step=0.3_K=40         +16.59             +14.26                +13.36                +15.16                +0.90
+t0=4_cooling=0.99_step=0.1_K=20         +16.90             +12.02                +11.08                +12.95                +0.85
+t0=4_cooling=0.99_step=0.1_K=40         +17.23             +14.64                +13.81                +15.47                +0.91
+t0=4_cooling=0.99_step=0.3_K=20         +15.08             +12.09                +11.27                +12.92                +0.88
+t0=4_cooling=0.99_step=0.3_K=40         +16.95             +15.24                +14.46                +16.02                +0.93
+           hand-set (reference)            NaN              +1.74                 +0.86                 +2.63                +0.53
+
+selected t0=4_cooling=0.99_step=0.3_K=40 (validation margin +15.24); weights -> results\annealing\best_weights.json (sha256 2e0bcf53b45a)
+--- done in 522s
+--- [dev 1/8] python scripts/run_tournament.py --agents random greedy --players 3 --seeds 10 --seed-set dev --out results/dev/first_tournament
+2 matchup(s) x 10 dev deals x 3 rotations = 60 games on 31 process(es)
+  3/60 games  2s elapsed, ~32s left
+  6/60 games  2s elapsed, ~16s left
+  9/60 games  2s elapsed, ~10s left
+  12/60 games  2s elapsed, ~7s left
+  15/60 games  2s elapsed, ~6s left
+  18/60 games  2s elapsed, ~4s left
+  21/60 games  2s elapsed, ~3s left
+  24/60 games  2s elapsed, ~3s left
+  27/60 games  2s elapsed, ~2s left
+  30/60 games  2s elapsed, ~2s left
+  33/60 games  2s elapsed, ~2s left
+  36/60 games  2s elapsed, ~1s left
+  39/60 games  2s elapsed, ~1s left
+  42/60 games  2s elapsed, ~1s left
+  45/60 games  2s elapsed, ~1s left
+  48/60 games  2s elapsed, ~0s left
+  51/60 games  2s elapsed, ~0s left
+  54/60 games  2s elapsed, ~0s left
+  57/60 games  2s elapsed, ~0s left
+  60/60 games  2s elapsed, ~0s left
+
+         matchup  agent  games  deals   chance             win_rate        mean_score          mean_margin  ms_per_move
+greedy vs random greedy     30     10 0.333333 0.933 [0.787, 0.982] 43.5 [40.0, 47.1] +17.7 [+13.1, +22.3]         1.50
+greedy vs random random     30     10 0.333333 0.033 [0.006, 0.167] 21.9 [20.0, 23.7] -21.9 [-26.2, -17.6]         0.00
+random vs greedy random     30     10 0.333333 0.000 [0.000, 0.278] 16.0 [13.7, 18.3] -26.5 [-30.5, -22.5]         0.00
+random vs greedy greedy     30     10 0.333333 0.500 [0.332, 0.668] 37.4 [35.0, 39.8]    -0.1 [-0.2, +0.1]         1.47
+
+saved to results\dev\first_tournament
+--- done in 3s
+--- [dev 2/8] python scripts/run_tournament.py --agents random greedy mc:n_sims=50 --players 3 --seeds 30 --seed-set dev --log-decisions --out results/dev/pilot_3p
+6 matchup(s) x 30 dev deals x 3 rotations = 540 games on 31 process(es)
+  27/540 games  2s elapsed, ~35s left
+  54/540 games  2s elapsed, ~17s left
+  81/540 games  2s elapsed, ~11s left
+  108/540 games  13s elapsed, ~52s left
+  135/540 games  14s elapsed, ~41s left
+  162/540 games  14s elapsed, ~32s left
+  189/540 games  14s elapsed, ~26s left
+  216/540 games  14s elapsed, ~21s left
+  243/540 games  24s elapsed, ~29s left
+  270/540 games  25s elapsed, ~25s left
+  297/540 games  27s elapsed, ~22s left
+  324/540 games  36s elapsed, ~24s left
+  351/540 games  39s elapsed, ~21s left
+  378/540 games  41s elapsed, ~18s left
+  405/540 games  43s elapsed, ~14s left
+  432/540 games  46s elapsed, ~11s left
+  459/540 games  48s elapsed, ~9s left
+  486/540 games  51s elapsed, ~6s left
+  513/540 games  53s elapsed, ~3s left
+  540/540 games  55s elapsed, ~0s left
+
+               matchup        agent  games  deals   chance             win_rate        mean_score          mean_margin  ms_per_move
+greedy vs mc:n_sims=50       greedy     90     30 0.333333 0.189 [0.121, 0.282] 35.6 [34.4, 36.9]   -8.5 [-10.8, -6.2]         1.46
+greedy vs mc:n_sims=50 mc:n_sims=50     90     30 0.333333 0.406 [0.310, 0.509] 39.0 [37.5, 40.5]    -2.6 [-3.2, -2.0]       159.63
+      greedy vs random       greedy     90     30 0.333333 0.956 [0.891, 0.983] 45.6 [43.8, 47.4] +20.3 [+17.9, +22.8]         1.36
+      greedy vs random       random     90     30 0.333333 0.022 [0.006, 0.077] 21.1 [19.9, 22.4] -24.5 [-26.8, -22.3]         0.00
+mc:n_sims=50 vs greedy mc:n_sims=50     90     30 0.333333 0.572 [0.459, 0.679] 38.2 [36.6, 39.9]    +1.3 [-0.9, +3.5]       146.80
+mc:n_sims=50 vs greedy       greedy     90     30 0.333333 0.214 [0.142, 0.309] 32.4 [31.0, 33.8]    -8.1 [-9.7, -6.6]         1.21
+mc:n_sims=50 vs random mc:n_sims=50     90     30 0.333333 0.956 [0.871, 0.986] 46.0 [44.5, 47.4] +19.8 [+17.5, +22.0]       160.55
+mc:n_sims=50 vs random       random     90     30 0.333333 0.022 [0.006, 0.077] 22.4 [21.3, 23.4] -23.7 [-25.2, -22.1]         0.00
+      random vs greedy       random     90     30 0.333333 0.000 [0.000, 0.114] 15.7 [14.6, 16.8] -26.3 [-28.1, -24.5]         0.00
+      random vs greedy       greedy     90     30 0.333333 0.500 [0.399, 0.601] 37.2 [36.2, 38.2]    -0.1 [-0.2, +0.0]         1.20
+random vs mc:n_sims=50       random     90     30 0.333333 0.000 [0.000, 0.114] 20.2 [18.9, 21.6] -26.0 [-27.9, -24.0]         0.00
+random vs mc:n_sims=50 mc:n_sims=50     90     30 0.333333 0.500 [0.399, 0.601] 41.1 [39.7, 42.5]    -0.1 [-0.3, +0.0]       162.86
+
+saved to results\dev\pilot_3p
+--- done in 57s
+--- [dev 3/8] python scripts/run_tournament.py --mode mixed --agents mc:n_sims=25 greedy greedy greedy --players 4 --seeds 30 --seed-set dev --out results/dev/mc_budget/n_sims_25
+1 matchup(s) x 30 dev deals x 4 rotations = 120 games on 31 process(es)
+  6/120 games  3s elapsed, ~66s left
+  12/120 games  4s elapsed, ~32s left
+  18/120 games  4s elapsed, ~22s left
+  24/120 games  4s elapsed, ~16s left
+  30/120 games  4s elapsed, ~13s left
+  36/120 games  5s elapsed, ~12s left
+  42/120 games  5s elapsed, ~10s left
+  48/120 games  6s elapsed, ~8s left
+  54/120 games  6s elapsed, ~7s left
+  60/120 games  6s elapsed, ~6s left
+  66/120 games  7s elapsed, ~6s left
+  72/120 games  7s elapsed, ~5s left
+  78/120 games  7s elapsed, ~4s left
+  84/120 games  8s elapsed, ~3s left
+  90/120 games  8s elapsed, ~3s left
+  96/120 games  9s elapsed, ~2s left
+  102/120 games  9s elapsed, ~2s left
+  108/120 games  9s elapsed, ~1s left
+  114/120 games  9s elapsed, ~0s left
+  120/120 games  9s elapsed, ~0s left
+
+matchup        agent  games  deals  chance             win_rate        mean_score       mean_margin  ms_per_move
+  mixed mc:n_sims=25    120     30    0.25 0.358 [0.275, 0.452] 35.1 [33.2, 37.0] -5.0 [-7.4, -2.7]        94.08
+  mixed       greedy    120     30    0.25 0.214 [0.150, 0.296] 32.8 [31.8, 33.8] -8.8 [-9.9, -7.7]         1.45
+
+Paired differences (same games, clustered by deal):
+matchup      agent_a agent_b  games  deals           win_rate_diff             margin_diff
+  mixed mc:n_sims=25  greedy    120     30 +0.144 [+0.019, +0.270] +3.783 [+0.699, +6.868]
+
+saved to results\dev\mc_budget\n_sims_25
+--- done in 10s
+--- [dev 4/8] python scripts/run_tournament.py --mode mixed --agents mc:n_sims=50 greedy greedy greedy --players 4 --seeds 30 --seed-set dev --out results/dev/mc_budget/n_sims_50
+1 matchup(s) x 30 dev deals x 4 rotations = 120 games on 31 process(es)
+  6/120 games  5s elapsed, ~98s left
+  12/120 games  5s elapsed, ~49s left
+  18/120 games  6s elapsed, ~32s left
+  24/120 games  6s elapsed, ~23s left
+  30/120 games  6s elapsed, ~19s left
+  36/120 games  9s elapsed, ~20s left
+  42/120 games  9s elapsed, ~16s left
+  48/120 games  9s elapsed, ~14s left
+  54/120 games  9s elapsed, ~11s left
+  60/120 games  10s elapsed, ~10s left
+  66/120 games  12s elapsed, ~10s left
+  72/120 games  12s elapsed, ~8s left
+  78/120 games  13s elapsed, ~7s left
+  84/120 games  13s elapsed, ~6s left
+  90/120 games  13s elapsed, ~4s left
+  96/120 games  15s elapsed, ~4s left
+  102/120 games  15s elapsed, ~3s left
+  108/120 games  16s elapsed, ~2s left
+  114/120 games  16s elapsed, ~1s left
+  120/120 games  16s elapsed, ~0s left
+
+matchup        agent  games  deals  chance             win_rate        mean_score          mean_margin  ms_per_move
+  mixed mc:n_sims=50    120     30    0.25 0.558 [0.469, 0.644] 40.7 [39.3, 42.2]    +1.8 [-0.3, +3.8]       187.59
+  mixed       greedy    120     30    0.25 0.147 [0.095, 0.222] 31.3 [30.4, 32.3] -12.6 [-14.0, -11.3]         1.41
+
+Paired differences (same games, clustered by deal):
+matchup      agent_a agent_b  games  deals           win_rate_diff                margin_diff
+  mixed mc:n_sims=50  greedy    120     30 +0.411 [+0.315, +0.507] +14.386 [+11.147, +17.625]
+
+saved to results\dev\mc_budget\n_sims_50
+--- done in 18s
+--- [dev 5/8] python scripts/run_tournament.py --mode mixed --agents mc:n_sims=100 greedy greedy greedy --players 4 --seeds 30 --seed-set dev --out results/dev/mc_budget/n_sims_100
+1 matchup(s) x 30 dev deals x 4 rotations = 120 games on 31 process(es)
+  6/120 games  8s elapsed, ~160s left
+  12/120 games  9s elapsed, ~78s left
+  18/120 games  9s elapsed, ~53s left
+  24/120 games  9s elapsed, ~38s left
+  30/120 games  11s elapsed, ~34s left
+  36/120 games  15s elapsed, ~35s left
+  42/120 games  15s elapsed, ~29s left
+  48/120 games  16s elapsed, ~24s left
+  54/120 games  17s elapsed, ~21s left
+  60/120 games  18s elapsed, ~18s left
+  66/120 games  22s elapsed, ~18s left
+  72/120 games  23s elapsed, ~15s left
+  78/120 games  24s elapsed, ~13s left
+  84/120 games  24s elapsed, ~10s left
+  90/120 games  25s elapsed, ~8s left
+  96/120 games  29s elapsed, ~7s left
+  102/120 games  29s elapsed, ~5s left
+  108/120 games  30s elapsed, ~3s left
+  114/120 games  31s elapsed, ~2s left
+  120/120 games  31s elapsed, ~0s left
+
+matchup         agent  games  deals  chance             win_rate        mean_score          mean_margin  ms_per_move
+  mixed mc:n_sims=100    120     30    0.25 0.650 [0.560, 0.731] 43.8 [41.7, 45.9]    +4.4 [+1.9, +6.9]       384.10
+  mixed        greedy    120     30    0.25 0.117 [0.071, 0.186] 31.9 [31.1, 32.7] -14.4 [-15.8, -13.0]         1.44
+
+Paired differences (same games, clustered by deal):
+matchup       agent_a agent_b  games  deals           win_rate_diff                margin_diff
+  mixed mc:n_sims=100  greedy    120     30 +0.533 [+0.413, +0.654] +18.778 [+15.143, +22.413]
+
+saved to results\dev\mc_budget\n_sims_100
+--- done in 33s
+--- [dev 6/8] python scripts/run_tournament.py --mode mixed --agents mc:n_sims=200 greedy greedy greedy --players 4 --seeds 30 --seed-set dev --out results/dev/mc_budget/n_sims_200
+1 matchup(s) x 30 dev deals x 4 rotations = 120 games on 31 process(es)
+  6/120 games  15s elapsed, ~292s left
+  12/120 games  16s elapsed, ~142s left
+  18/120 games  16s elapsed, ~92s left
+  24/120 games  17s elapsed, ~68s left
+  30/120 games  19s elapsed, ~56s left
+  36/120 games  29s elapsed, ~67s left
+  42/120 games  29s elapsed, ~55s left
+  48/120 games  30s elapsed, ~45s left
+  54/120 games  31s elapsed, ~38s left
+  60/120 games  32s elapsed, ~32s left
+  66/120 games  43s elapsed, ~35s left
+  72/120 games  44s elapsed, ~29s left
+  78/120 games  45s elapsed, ~24s left
+  84/120 games  45s elapsed, ~19s left
+  90/120 games  47s elapsed, ~16s left
+  96/120 games  56s elapsed, ~14s left
+  102/120 games  57s elapsed, ~10s left
+  108/120 games  58s elapsed, ~6s left
+  114/120 games  59s elapsed, ~3s left
+  120/120 games  59s elapsed, ~0s left
+
+matchup         agent  games  deals  chance             win_rate        mean_score          mean_margin  ms_per_move
+  mixed mc:n_sims=200    120     30    0.25 0.858 [0.775, 0.914] 48.7 [47.0, 50.3]  +10.3 [+8.6, +12.0]       770.10
+  mixed        greedy    120     30    0.25 0.047 [0.021, 0.101] 31.6 [30.8, 32.4] -17.7 [-19.0, -16.4]         1.46
+
+Paired differences (same games, clustered by deal):
+matchup       agent_a agent_b  games  deals           win_rate_diff                margin_diff
+  mixed mc:n_sims=200  greedy    120     30 +0.811 [+0.715, +0.907] +27.992 [+25.094, +30.889]
+
+saved to results\dev\mc_budget\n_sims_200
+--- done in 61s
+--- [dev 7/8] python scripts/run_tournament.py --mode mixed --agents mc:n_sims=400 greedy greedy greedy --players 4 --seeds 30 --seed-set dev --out results/dev/mc_budget/n_sims_400
+1 matchup(s) x 30 dev deals x 4 rotations = 120 games on 31 process(es)
+  6/120 games  29s elapsed, ~552s left
+  12/120 games  30s elapsed, ~271s left
+  18/120 games  31s elapsed, ~176s left
+  24/120 games  32s elapsed, ~128s left
+  30/120 games  35s elapsed, ~106s left
+  36/120 games  57s elapsed, ~132s left
+  42/120 games  58s elapsed, ~108s left
+  48/120 games  60s elapsed, ~90s left
+  54/120 games  62s elapsed, ~75s left
+  60/120 games  64s elapsed, ~64s left
+  66/120 games  86s elapsed, ~70s left
+  72/120 games  88s elapsed, ~58s left
+  78/120 games  90s elapsed, ~48s left
+  84/120 games  92s elapsed, ~40s left
+  90/120 games  95s elapsed, ~32s left
+  96/120 games  110s elapsed, ~28s left
+  102/120 games  113s elapsed, ~20s left
+  108/120 games  116s elapsed, ~13s left
+  114/120 games  117s elapsed, ~6s left
+  120/120 games  119s elapsed, ~0s left
+
+matchup         agent  games  deals  chance             win_rate        mean_score          mean_margin  ms_per_move
+  mixed mc:n_sims=400    120     30    0.25 0.942 [0.884, 0.971] 53.4 [51.8, 54.9] +15.1 [+13.3, +16.9]      1555.63
+  mixed        greedy    120     30    0.25 0.019 [0.006, 0.063] 31.2 [30.4, 32.1] -22.3 [-23.8, -20.7]         1.49
+
+Paired differences (same games, clustered by deal):
+matchup       agent_a agent_b  games  deals           win_rate_diff                margin_diff
+  mixed mc:n_sims=400  greedy    120     30 +0.922 [+0.869, +0.976] +37.356 [+34.113, +40.598]
+
+saved to results\dev\mc_budget\n_sims_400
+--- done in 120s
+--- [dev 8/8] python scripts/run_tournament.py --mode mixed --agents mc:n_sims=800 greedy greedy greedy --players 4 --seeds 30 --seed-set dev --out results/dev/mc_budget/n_sims_800
+1 matchup(s) x 30 dev deals x 4 rotations = 120 games on 31 process(es)
+  6/120 games  55s elapsed, ~1053s left
+  12/120 games  58s elapsed, ~526s left
+  18/120 games  61s elapsed, ~345s left
+  24/120 games  66s elapsed, ~262s left
+  30/120 games  72s elapsed, ~217s left
+  36/120 games  113s elapsed, ~263s left
+  42/120 games  115s elapsed, ~214s left
+  48/120 games  117s elapsed, ~176s left
+  54/120 games  123s elapsed, ~150s left
+  60/120 games  128s elapsed, ~128s left
+  66/120 games  171s elapsed, ~140s left
+  72/120 games  175s elapsed, ~116s left
+  78/120 games  180s elapsed, ~97s left
+  84/120 games  184s elapsed, ~79s left
+  90/120 games  191s elapsed, ~64s left
+  96/120 games  222s elapsed, ~56s left
+  102/120 games  225s elapsed, ~40s left
+  108/120 games  233s elapsed, ~26s left
+  114/120 games  236s elapsed, ~12s left
+  120/120 games  240s elapsed, ~0s left
+
+matchup         agent  games  deals  chance             win_rate        mean_score          mean_margin  ms_per_move
+  mixed mc:n_sims=800    120     30    0.25 0.971 [0.923, 0.989] 54.4 [52.4, 56.3] +16.4 [+14.5, +18.3]      3162.10
+  mixed        greedy    120     30    0.25 0.010 [0.002, 0.048] 31.2 [30.5, 31.9] -23.3 [-25.1, -21.4]         1.47
+
+Paired differences (same games, clustered by deal):
+matchup       agent_a agent_b  games  deals           win_rate_diff                margin_diff
+  mixed mc:n_sims=800  greedy    120     30 +0.961 [+0.922, +1.000] +39.664 [+35.911, +43.417]
+
+saved to results\dev\mc_budget\n_sims_800
+--- done in 241s
+--- [freeze 1/1] python scripts/freeze.py
+ budget       mc_spec  games  deals  win_rate  win_rate_lo  win_rate_hi  mean_margin  mean_margin_lo  mean_margin_hi  seconds_per_move
+     25  mc:n_sims=25    120     30     0.358        0.275        0.452       -5.033          -7.357          -2.709             0.094
+     50  mc:n_sims=50    120     30     0.558        0.469        0.644        1.750          -0.284           3.784             0.188
+    100 mc:n_sims=100    120     30     0.650        0.560        0.731        4.417           1.943           6.890             0.384
+    200 mc:n_sims=200    120     30     0.858        0.775        0.914       10.275           8.590          11.960             0.770
+    400 mc:n_sims=400    120     30     0.942        0.884        0.971       15.092          13.326          16.857             1.556
+    800 mc:n_sims=800    120     30     0.971        0.923        0.989       16.408          14.482          18.335             3.162
+
+frozen: mc:n_sims=200 (highest mean margin in the dev budget sweep among budgets whose time per move in that sweep is at most 1.0 s (ties: smaller budget)); tuned weights sha256 2e0bcf53b45a; source sha256 4e09e3a16596
+saved to results/FROZEN.json
+--- done in 1s
+--- [final 1/17] python scripts/run_tournament.py --agents random greedy tuned --players 3 --seeds 100 --seed-set eval --frozen results/FROZEN.json --out results/final/heuristic_rr_3p
+6 matchup(s) x 100 eval deals x 3 rotations = 1800 games on 31 process(es)
+  90/1800 games  2s elapsed, ~42s left
+  180/1800 games  2s elapsed, ~22s left
+  270/1800 games  3s elapsed, ~15s left
+  360/1800 games  3s elapsed, ~11s left
+  450/1800 games  3s elapsed, ~9s left
+  540/1800 games  3s elapsed, ~7s left
+  630/1800 games  3s elapsed, ~6s left
+  720/1800 games  3s elapsed, ~5s left
+  810/1800 games  3s elapsed, ~4s left
+  900/1800 games  4s elapsed, ~4s left
+  990/1800 games  4s elapsed, ~3s left
+  1080/1800 games  4s elapsed, ~3s left
+  1170/1800 games  4s elapsed, ~2s left
+  1260/1800 games  4s elapsed, ~2s left
+  1350/1800 games  4s elapsed, ~1s left
+  1440/1800 games  5s elapsed, ~1s left
+  1530/1800 games  5s elapsed, ~1s left
+  1620/1800 games  5s elapsed, ~1s left
+  1710/1800 games  5s elapsed, ~0s left
+  1800/1800 games  5s elapsed, ~0s left
+
+         matchup  agent  games  deals   chance             win_rate        mean_score          mean_margin  ms_per_move
+greedy vs random greedy    300    100 0.333333 0.967 [0.937, 0.983] 45.6 [44.7, 46.6] +19.4 [+17.9, +20.8]         1.29
+greedy vs random random    300    100 0.333333 0.017 [0.007, 0.038] 22.1 [21.4, 22.7] -23.6 [-24.8, -22.4]         0.00
+ greedy vs tuned greedy    300    100 0.333333 0.013 [0.005, 0.034] 33.8 [33.1, 34.6] -20.9 [-22.0, -19.8]         1.49
+ greedy vs tuned  tuned    300    100 0.333333 0.493 [0.437, 0.550] 49.9 [49.1, 50.7]    -0.3 [-0.4, -0.2]         1.53
+random vs greedy random    300    100 0.333333 0.017 [0.007, 0.038] 16.2 [15.5, 16.8] -26.2 [-27.4, -25.1]         0.00
+random vs greedy greedy    300    100 0.333333 0.492 [0.436, 0.548] 37.2 [36.5, 37.8]    -0.2 [-0.4, -0.1]         1.21
+ random vs tuned random    300    100 0.333333 0.000 [0.000, 0.037] 20.5 [19.9, 21.2] -34.1 [-35.1, -33.0]         0.00
+ random vs tuned  tuned    300    100 0.333333 0.500 [0.444, 0.556] 50.2 [49.5, 51.0]    -0.0 [-0.0, +0.0]         1.46
+ tuned vs greedy  tuned    300    100 0.333333 0.907 [0.868, 0.935] 49.8 [48.7, 50.9] +14.7 [+13.7, +15.8]         1.28
+ tuned vs greedy greedy    300    100 0.333333 0.047 [0.028, 0.077] 30.6 [30.0, 31.3] -19.3 [-20.3, -18.3]         1.19
+ tuned vs random  tuned    300    100 0.333333 0.997 [0.981, 0.999] 56.1 [55.0, 57.2] +27.7 [+26.4, +29.0]         1.37
+ tuned vs random random    300    100 0.333333 0.002 [0.000, 0.016] 24.0 [23.5, 24.5] -32.1 [-33.4, -30.9]         0.00
+
+saved to results\final\heuristic_rr_3p
+--- done in 7s
+--- [final 2/17] python scripts/run_tournament.py --agents random greedy tuned --players 4 --seeds 100 --seed-set eval --frozen results/FROZEN.json --out results/final/heuristic_rr_4p
+6 matchup(s) x 100 eval deals x 4 rotations = 2400 games on 31 process(es)
+  120/2400 games  2s elapsed, ~46s left
+  240/2400 games  3s elapsed, ~27s left
+  360/2400 games  3s elapsed, ~18s left
+  480/2400 games  4s elapsed, ~15s left
+  600/2400 games  4s elapsed, ~12s left
+  720/2400 games  4s elapsed, ~10s left
+  840/2400 games  4s elapsed, ~8s left
+  960/2400 games  5s elapsed, ~7s left
+  1080/2400 games  5s elapsed, ~6s left
+  1200/2400 games  5s elapsed, ~5s left
+  1320/2400 games  6s elapsed, ~5s left
+  1440/2400 games  6s elapsed, ~4s left
+  1560/2400 games  6s elapsed, ~3s left
+  1680/2400 games  7s elapsed, ~3s left
+  1800/2400 games  7s elapsed, ~2s left
+  1920/2400 games  7s elapsed, ~2s left
+  2040/2400 games  8s elapsed, ~1s left
+  2160/2400 games  8s elapsed, ~1s left
+  2280/2400 games  8s elapsed, ~0s left
+  2400/2400 games  9s elapsed, ~0s left
+
+         matchup  agent  games  deals  chance             win_rate        mean_score          mean_margin  ms_per_move
+greedy vs random greedy    400    100    0.25 0.895 [0.861, 0.921] 44.6 [43.8, 45.4] +13.3 [+12.2, +14.4]         1.49
+greedy vs random random    400    100    0.25 0.035 [0.021, 0.058] 24.0 [23.5, 24.5] -21.0 [-22.0, -20.0]         0.00
+ greedy vs tuned greedy    400    100    0.25 0.025 [0.014, 0.045] 34.4 [33.6, 35.2] -18.8 [-19.8, -17.8]         1.76
+ greedy vs tuned  tuned    400    100    0.25 0.325 [0.281, 0.372] 46.1 [45.5, 46.7]    -4.9 [-5.1, -4.6]         1.73
+random vs greedy random    400    100    0.25 0.015 [0.007, 0.032] 17.7 [17.0, 18.4] -25.7 [-26.8, -24.7]         0.00
+random vs greedy greedy    400    100    0.25 0.328 [0.284, 0.376] 34.2 [33.7, 34.7]    -6.7 [-7.0, -6.4]         1.30
+ random vs tuned random    400    100    0.25 0.000 [0.000, 0.037] 20.4 [19.8, 20.9] -32.9 [-33.8, -32.0]         0.00
+ random vs tuned  tuned    400    100    0.25 0.333 [0.289, 0.381] 46.3 [45.8, 46.7]    -4.8 [-5.0, -4.5]         1.74
+ tuned vs greedy  tuned    400    100    0.25 0.877 [0.842, 0.906] 49.9 [48.9, 50.9] +11.7 [+10.8, +12.6]         1.49
+ tuned vs greedy greedy    400    100    0.25 0.041 [0.025, 0.065] 30.5 [30.0, 31.0] -19.9 [-20.6, -19.1]         1.33
+ tuned vs random  tuned    400    100    0.25 0.985 [0.968, 0.993] 54.5 [53.6, 55.3] +23.6 [+22.6, +24.7]         1.56
+ tuned vs random random    400    100    0.25 0.005 [0.001, 0.018] 24.3 [23.9, 24.8] -30.2 [-31.1, -29.2]         0.00
+
+saved to results\final\heuristic_rr_4p
+--- done in 10s
+--- [final 3/17] python scripts/run_tournament.py --agents random greedy tuned --players 5 --seeds 100 --seed-set eval --frozen results/FROZEN.json --out results/final/heuristic_rr_5p
+6 matchup(s) x 100 eval deals x 5 rotations = 3000 games on 31 process(es)
+  150/3000 games  3s elapsed, ~59s left
+  300/3000 games  3s elapsed, ~31s left
+  450/3000 games  4s elapsed, ~25s left
+  600/3000 games  5s elapsed, ~21s left
+  750/3000 games  6s elapsed, ~17s left
+  900/3000 games  6s elapsed, ~14s left
+  1050/3000 games  6s elapsed, ~12s left
+  1200/3000 games  7s elapsed, ~10s left
+  1350/3000 games  7s elapsed, ~8s left
+  1500/3000 games  7s elapsed, ~7s left
+  1650/3000 games  9s elapsed, ~7s left
+  1800/3000 games  9s elapsed, ~6s left
+  1950/3000 games  10s elapsed, ~5s left
+  2100/3000 games  10s elapsed, ~4s left
+  2250/3000 games  10s elapsed, ~3s left
+  2400/3000 games  11s elapsed, ~3s left
+  2550/3000 games  12s elapsed, ~2s left
+  2700/3000 games  12s elapsed, ~1s left
+  2850/3000 games  13s elapsed, ~1s left
+  3000/3000 games  14s elapsed, ~0s left
+
+         matchup  agent  games  deals  chance             win_rate        mean_score          mean_margin  ms_per_move
+greedy vs random greedy    500    100     0.2 0.808 [0.769, 0.842] 43.7 [42.9, 44.5]   +9.8 [+8.7, +10.9]         1.66
+greedy vs random random    500    100     0.2 0.048 [0.032, 0.070] 24.6 [24.3, 25.0] -19.9 [-20.8, -19.0]         0.00
+ greedy vs tuned greedy    500    100     0.2 0.020 [0.011, 0.036] 34.6 [33.9, 35.2] -19.3 [-20.1, -18.5]         2.06
+ greedy vs tuned  tuned    500    100     0.2 0.245 [0.209, 0.285] 44.9 [44.6, 45.3]    -7.4 [-7.8, -7.1]         2.03
+random vs greedy random    500    100     0.2 0.004 [0.001, 0.014] 18.1 [17.6, 18.6] -25.9 [-26.7, -25.0]         0.00
+random vs greedy greedy    500    100     0.2 0.249 [0.213, 0.289] 32.7 [32.4, 33.1]    -9.4 [-9.7, -9.1]         1.43
+ random vs tuned random    500    100     0.2 0.000 [0.000, 0.037] 20.7 [20.2, 21.2] -33.3 [-33.9, -32.6]         0.00
+ random vs tuned  tuned    500    100     0.2 0.250 [0.214, 0.290] 44.8 [44.4, 45.2]    -7.5 [-7.8, -7.2]         1.97
+ tuned vs greedy  tuned    500    100     0.2 0.858 [0.822, 0.888] 50.6 [49.7, 51.5] +11.1 [+10.1, +12.1]         1.72
+ tuned vs greedy greedy    500    100     0.2 0.036 [0.023, 0.056] 30.0 [29.6, 30.4] -21.3 [-22.1, -20.5]         1.46
+ tuned vs random  tuned    500    100     0.2 0.986 [0.971, 0.993] 54.5 [53.7, 55.3] +21.4 [+20.4, +22.3]         1.85
+ tuned vs random random    500    100     0.2 0.004 [0.001, 0.014] 24.9 [24.6, 25.3] -29.6 [-30.5, -28.8]         0.00
+
+saved to results\final\heuristic_rr_5p
+--- done in 15s
+--- [final 4/17] python scripts/run_tournament.py --agents random greedy tuned --players 6 --seeds 100 --seed-set eval --frozen results/FROZEN.json --out results/final/heuristic_rr_6p
+6 matchup(s) x 100 eval deals x 6 rotations = 3600 games on 31 process(es)
+  180/3600 games  4s elapsed, ~76s left
+  360/3600 games  4s elapsed, ~40s left
+  540/3600 games  6s elapsed, ~35s left
+  720/3600 games  7s elapsed, ~29s left
+  900/3600 games  8s elapsed, ~24s left
+  1080/3600 games  9s elapsed, ~21s left
+  1260/3600 games  9s elapsed, ~17s left
+  1440/3600 games  10s elapsed, ~15s left
+  1620/3600 games  10s elapsed, ~12s left
+  1800/3600 games  11s elapsed, ~11s left
+  1980/3600 games  14s elapsed, ~11s left
+  2160/3600 games  14s elapsed, ~9s left
+  2340/3600 games  15s elapsed, ~8s left
+  2520/3600 games  15s elapsed, ~6s left
+  2700/3600 games  15s elapsed, ~5s left
+  2880/3600 games  17s elapsed, ~4s left
+  3060/3600 games  18s elapsed, ~3s left
+  3240/3600 games  19s elapsed, ~2s left
+  3420/3600 games  20s elapsed, ~1s left
+  3600/3600 games  21s elapsed, ~0s left
+
+         matchup  agent  games  deals   chance             win_rate        mean_score          mean_margin  ms_per_move
+greedy vs random greedy    600    100 0.166667 0.813 [0.776, 0.845] 45.4 [44.7, 46.1]  +10.2 [+9.3, +11.2]         1.84
+greedy vs random random    600    100 0.166667 0.037 [0.025, 0.056] 24.7 [24.3, 25.0] -21.5 [-22.2, -20.7]         0.00
+ greedy vs tuned greedy    600    100 0.166667 0.019 [0.011, 0.034] 34.5 [34.0, 35.1] -20.2 [-20.9, -19.4]         2.29
+ greedy vs tuned  tuned    600    100 0.166667 0.196 [0.166, 0.230] 44.6 [44.3, 45.0]    -9.0 [-9.3, -8.7]         2.27
+random vs greedy random    600    100 0.166667 0.007 [0.002, 0.020] 18.2 [17.6, 18.8] -26.4 [-27.3, -25.5]         0.00
+random vs greedy greedy    600    100 0.166667 0.199 [0.169, 0.232] 32.3 [32.0, 32.7] -11.0 [-11.4, -10.6]         1.63
+ random vs tuned random    600    100 0.166667 0.000 [0.000, 0.037] 20.4 [19.9, 20.9] -34.6 [-35.3, -33.9]         0.00
+ random vs tuned  tuned    600    100 0.166667 0.200 [0.170, 0.234] 44.7 [44.4, 45.0]    -9.1 [-9.4, -8.8]         2.29
+ tuned vs greedy  tuned    600    100 0.166667 0.826 [0.793, 0.854] 50.3 [49.6, 51.0]   +9.4 [+8.5, +10.3]         1.94
+ tuned vs greedy greedy    600    100 0.166667 0.035 [0.023, 0.053] 30.1 [29.9, 30.4] -21.0 [-21.6, -20.3]         1.61
+ tuned vs random  tuned    600    100 0.166667 0.978 [0.960, 0.988] 55.6 [54.9, 56.3] +20.9 [+20.0, +21.8]         2.07
+ tuned vs random random    600    100 0.166667 0.004 [0.001, 0.014] 25.1 [24.8, 25.5] -30.5 [-31.3, -29.7]         0.00
+
+saved to results\final\heuristic_rr_6p
+--- done in 23s
+--- [final 5/17] python scripts/run_tournament.py --agents random greedy tuned --players 7 --seeds 100 --seed-set eval --frozen results/FROZEN.json --out results/final/heuristic_rr_7p
+6 matchup(s) x 100 eval deals x 7 rotations = 4200 games on 31 process(es)
+  210/4200 games  5s elapsed, ~94s left
+  420/4200 games  5s elapsed, ~48s left
+  630/4200 games  8s elapsed, ~45s left
+  840/4200 games  10s elapsed, ~39s left
+  1050/4200 games  11s elapsed, ~33s left
+  1260/4200 games  12s elapsed, ~29s left
+  1470/4200 games  13s elapsed, ~24s left
+  1680/4200 games  13s elapsed, ~20s left
+  1890/4200 games  14s elapsed, ~17s left
+  2100/4200 games  17s elapsed, ~17s left
+  2310/4200 games  19s elapsed, ~15s left
+  2520/4200 games  19s elapsed, ~13s left
+  2730/4200 games  20s elapsed, ~11s left
+  2940/4200 games  21s elapsed, ~9s left
+  3150/4200 games  21s elapsed, ~7s left
+  3360/4200 games  24s elapsed, ~6s left
+  3570/4200 games  25s elapsed, ~4s left
+  3780/4200 games  26s elapsed, ~3s left
+  3990/4200 games  28s elapsed, ~1s left
+  4200/4200 games  29s elapsed, ~0s left
+
+         matchup  agent  games  deals   chance             win_rate        mean_score          mean_margin  ms_per_move
+greedy vs random greedy    700    100 0.142857 0.807 [0.774, 0.836] 43.0 [42.4, 43.6]    +7.7 [+6.9, +8.5]         2.01
+greedy vs random random    700    100 0.142857 0.032 [0.021, 0.048] 24.4 [24.1, 24.7] -19.7 [-20.3, -19.1]         0.00
+ greedy vs tuned greedy    700    100 0.142857 0.017 [0.010, 0.030] 34.7 [34.2, 35.3] -20.8 [-21.7, -20.0]         2.46
+ greedy vs tuned  tuned    700    100 0.142857 0.164 [0.138, 0.193] 44.2 [43.9, 44.5] -10.5 [-10.9, -10.1]         2.50
+random vs greedy random    700    100 0.142857 0.006 [0.002, 0.015] 17.4 [16.9, 17.9] -26.8 [-27.4, -26.1]         0.00
+random vs greedy greedy    700    100 0.142857 0.166 [0.140, 0.195] 31.5 [31.3, 31.8] -11.7 [-12.1, -11.3]         1.69
+ random vs tuned random    700    100 0.142857 0.000 [0.000, 0.037] 20.1 [19.7, 20.5] -35.8 [-36.5, -35.1]         0.00
+ random vs tuned  tuned    700    100 0.142857 0.167 [0.141, 0.196] 44.4 [44.2, 44.7] -10.5 [-10.8, -10.1]         2.46
+ tuned vs greedy  tuned    700    100 0.142857 0.774 [0.741, 0.803] 49.0 [48.3, 49.7]    +7.4 [+6.5, +8.2]         2.12
+ tuned vs greedy greedy    700    100 0.142857 0.038 [0.026, 0.055] 30.0 [29.8, 30.3] -20.3 [-20.9, -19.7]         1.73
+ tuned vs random  tuned    700    100 0.142857 0.979 [0.964, 0.987] 54.2 [53.6, 54.8] +19.2 [+18.4, +20.0]         2.26
+ tuned vs random random    700    100 0.142857 0.004 [0.001, 0.011] 24.8 [24.5, 25.0] -29.5 [-30.1, -28.8]         0.00
+
+saved to results\final\heuristic_rr_7p
+--- done in 30s
+--- [final 6/17] python scripts/run_tournament.py --agents random greedy tuned mc:n_sims=200 --players 3 --seeds 20 --seed-set eval --frozen results/FROZEN.json --log-decisions --out results/final/round_robin_3p
+12 matchup(s) x 20 eval deals x 3 rotations = 720 games on 31 process(es)
+  36/720 games  2s elapsed, ~38s left
+  72/720 games  2s elapsed, ~19s left
+  108/720 games  2s elapsed, ~13s left
+  144/720 games  3s elapsed, ~13s left
+  180/720 games  5s elapsed, ~14s left
+  216/720 games  8s elapsed, ~20s left
+  252/720 games  46s elapsed, ~86s left
+  288/720 games  52s elapsed, ~78s left
+  324/720 games  58s elapsed, ~71s left
+  360/720 games  59s elapsed, ~59s left
+  396/720 games  61s elapsed, ~50s left
+  432/720 games  92s elapsed, ~62s left
+  468/720 games  101s elapsed, ~54s left
+  504/720 games  143s elapsed, ~61s left
+  540/720 games  154s elapsed, ~51s left
+  576/720 games  170s elapsed, ~42s left
+  612/720 games  181s elapsed, ~32s left
+  648/720 games  194s elapsed, ~22s left
+  684/720 games  207s elapsed, ~11s left
+  720/720 games  218s elapsed, ~0s left
+
+                matchup         agent  games  deals   chance             win_rate        mean_score          mean_margin  ms_per_move
+greedy vs mc:n_sims=200        greedy     60     20 0.333333 0.033 [0.009, 0.114] 34.3 [32.4, 36.2] -14.7 [-16.9, -12.5]         1.50
+greedy vs mc:n_sims=200 mc:n_sims=200     60     20 0.333333 0.483 [0.362, 0.607] 43.3 [41.5, 45.2]    -0.8 [-1.1, -0.4]       662.58
+       greedy vs random        greedy     60     20 0.333333 0.950 [0.863, 0.983] 46.4 [44.0, 48.9] +21.2 [+17.9, +24.5]         1.40
+       greedy vs random        random     60     20 0.333333 0.025 [0.006, 0.101] 21.2 [19.9, 22.4] -25.4 [-28.4, -22.3]         0.00
+        greedy vs tuned        greedy     60     20 0.333333 0.000 [0.000, 0.161] 33.5 [31.9, 35.1] -21.9 [-24.0, -19.8]         1.69
+        greedy vs tuned         tuned     60     20 0.333333 0.500 [0.377, 0.623] 49.9 [48.1, 51.7]    -0.2 [-0.4, -0.0]         1.74
+mc:n_sims=200 vs greedy mc:n_sims=200     60     20 0.333333 0.783 [0.664, 0.869] 45.1 [42.1, 48.1]   +8.9 [+6.1, +11.8]       629.47
+mc:n_sims=200 vs greedy        greedy     60     20 0.333333 0.108 [0.052, 0.212] 31.7 [30.1, 33.4] -14.6 [-16.9, -12.3]         1.35
+mc:n_sims=200 vs random mc:n_sims=200     60     20 0.333333 1.000 [0.839, 1.000] 51.4 [48.7, 54.0] +26.2 [+23.7, +28.7]       627.86
+mc:n_sims=200 vs random        random     60     20 0.333333 0.000 [0.000, 0.161] 21.3 [20.0, 22.6] -30.0 [-32.3, -27.8]         0.00
+ mc:n_sims=200 vs tuned mc:n_sims=200     60     20 0.333333 0.450 [0.303, 0.606] 46.7 [43.9, 49.4]    -1.9 [-6.4, +2.5]       633.59
+ mc:n_sims=200 vs tuned         tuned     60     20 0.333333 0.275 [0.178, 0.399] 44.7 [42.9, 46.5]    -6.1 [-8.4, -3.8]         1.43
+       random vs greedy        random     60     20 0.333333 0.033 [0.009, 0.114] 16.3 [14.5, 18.2] -25.8 [-29.5, -22.2]         0.00
+       random vs greedy        greedy     60     20 0.333333 0.483 [0.362, 0.607] 37.3 [35.5, 39.1]    -0.6 [-1.4, +0.3]         1.23
+random vs mc:n_sims=200        random     60     20 0.333333 0.000 [0.000, 0.161] 20.0 [18.5, 21.5] -30.3 [-32.6, -27.9]         0.00
+random vs mc:n_sims=200 mc:n_sims=200     60     20 0.333333 0.500 [0.377, 0.623] 45.8 [44.2, 47.5]    +0.0 [+0.0, +0.0]       651.02
+        random vs tuned        random     60     20 0.333333 0.000 [0.000, 0.161] 19.7 [18.2, 21.3] -35.2 [-38.0, -32.4]         0.00
+        random vs tuned         tuned     60     20 0.333333 0.500 [0.377, 0.623] 50.5 [48.6, 52.5]    -0.0 [-0.1, +0.0]         1.45
+        tuned vs greedy         tuned     60     20 0.333333 0.883 [0.771, 0.945] 49.2 [46.5, 51.9] +13.6 [+10.8, +16.4]         1.56
+        tuned vs greedy        greedy     60     20 0.333333 0.058 [0.022, 0.148] 30.5 [29.1, 32.0] -18.8 [-21.3, -16.4]         1.42
+ tuned vs mc:n_sims=200         tuned     60     20 0.333333 0.350 [0.242, 0.476] 46.4 [43.5, 49.2]    -3.6 [-6.6, -0.7]         1.56
+ tuned vs mc:n_sims=200 mc:n_sims=200     60     20 0.333333 0.325 [0.220, 0.451] 44.8 [43.0, 46.5]    -4.9 [-6.4, -3.4]       678.13
+        tuned vs random         tuned     60     20 0.333333 1.000 [0.839, 1.000] 53.5 [51.0, 56.0] +24.5 [+21.7, +27.4]         1.55
+        tuned vs random        random     60     20 0.333333 0.000 [0.000, 0.161] 24.5 [23.3, 25.7] -29.0 [-31.4, -26.6]         0.00
+
+saved to results\final\round_robin_3p
+--- done in 221s
+--- [final 7/17] python scripts/run_tournament.py --agents random greedy tuned mc:n_sims=200 --players 4 --seeds 20 --seed-set eval --frozen results/FROZEN.json --log-decisions --out results/final/round_robin_4p
+12 matchup(s) x 20 eval deals x 4 rotations = 960 games on 31 process(es)
+  48/960 games  2s elapsed, ~41s left
+  96/960 games  2s elapsed, ~22s left
+  144/960 games  3s elapsed, ~15s left
+  192/960 games  3s elapsed, ~12s left
+  240/960 games  4s elapsed, ~11s left
+  288/960 games  6s elapsed, ~13s left
+  336/960 games  137s elapsed, ~254s left
+  384/960 games  149s elapsed, ~223s left
+  432/960 games  151s elapsed, ~184s left
+  480/960 games  152s elapsed, ~152s left
+  528/960 games  155s elapsed, ~126s left
+  576/960 games  235s elapsed, ~157s left
+  624/960 games  288s elapsed, ~155s left
+  672/960 games  339s elapsed, ~145s left
+  720/960 games  386s elapsed, ~129s left
+  768/960 games  422s elapsed, ~105s left
+  816/960 games  438s elapsed, ~77s left
+  864/960 games  466s elapsed, ~52s left
+  912/960 games  484s elapsed, ~25s left
+  960/960 games  507s elapsed, ~0s left
+
+                matchup         agent  games  deals  chance             win_rate        mean_score          mean_margin  ms_per_move
+greedy vs mc:n_sims=200        greedy     80     20    0.25 0.037 [0.013, 0.105] 33.7 [31.7, 35.8] -16.4 [-18.9, -13.9]         1.75
+greedy vs mc:n_sims=200 mc:n_sims=200     80     20    0.25 0.321 [0.229, 0.429] 42.1 [40.9, 43.4]    -5.6 [-6.3, -4.9]       862.87
+       greedy vs random        greedy     80     20    0.25 0.938 [0.862, 0.973] 44.2 [42.0, 46.4] +13.8 [+11.5, +16.0]         1.69
+       greedy vs random        random     80     20    0.25 0.021 [0.005, 0.080] 23.2 [22.2, 24.2] -21.2 [-23.6, -18.8]         0.00
+        greedy vs tuned        greedy     80     20    0.25 0.037 [0.013, 0.105] 33.5 [31.7, 35.4] -18.3 [-21.2, -15.4]         2.00
+        greedy vs tuned         tuned     80     20    0.25 0.321 [0.229, 0.429] 45.0 [43.5, 46.6]    -4.6 [-5.1, -4.1]         1.93
+mc:n_sims=200 vs greedy mc:n_sims=200     80     20    0.25 0.825 [0.727, 0.893] 47.2 [45.2, 49.1]   +8.2 [+6.3, +10.1]       799.03
+mc:n_sims=200 vs greedy        greedy     80     20    0.25 0.058 [0.024, 0.133] 31.1 [29.9, 32.2] -16.9 [-18.3, -15.4]         1.49
+mc:n_sims=200 vs random mc:n_sims=200     80     20    0.25 0.988 [0.932, 0.998] 52.5 [50.8, 54.3] +23.7 [+21.8, +25.7]       833.83
+mc:n_sims=200 vs random        random     80     20    0.25 0.004 [0.000, 0.053] 23.0 [22.1, 23.9] -29.6 [-31.5, -27.7]         0.00
+ mc:n_sims=200 vs tuned mc:n_sims=200     80     20    0.25 0.400 [0.289, 0.522] 45.7 [43.6, 47.7]    -3.3 [-6.2, -0.3]       810.29
+ mc:n_sims=200 vs tuned         tuned     80     20    0.25 0.200 [0.127, 0.300] 43.0 [41.6, 44.3]    -7.8 [-9.2, -6.5]         1.66
+       random vs greedy        random     80     20    0.25 0.000 [0.000, 0.161] 17.2 [15.9, 18.5] -26.0 [-28.2, -23.9]         0.00
+       random vs greedy        greedy     80     20    0.25 0.333 [0.240, 0.442] 33.7 [32.5, 34.8]    -7.0 [-7.6, -6.4]         1.45
+random vs mc:n_sims=200        random     80     20    0.25 0.000 [0.000, 0.161] 20.5 [19.1, 21.9] -31.1 [-33.0, -29.3]         0.00
+random vs mc:n_sims=200 mc:n_sims=200     80     20    0.25 0.333 [0.240, 0.442] 44.8 [43.8, 45.8]    -4.6 [-5.2, -4.0]       874.05
+        random vs tuned        random     80     20    0.25 0.000 [0.000, 0.161] 20.1 [18.8, 21.4] -32.7 [-35.3, -30.0]         0.00
+        random vs tuned         tuned     80     20    0.25 0.333 [0.240, 0.442] 45.8 [44.6, 47.0]    -4.6 [-5.3, -4.0]         1.79
+        tuned vs greedy         tuned     80     20    0.25 0.863 [0.770, 0.921] 49.5 [47.6, 51.5]  +11.8 [+9.7, +13.9]         1.62
+        tuned vs greedy        greedy     80     20    0.25 0.046 [0.017, 0.116] 30.0 [28.8, 31.3] -20.2 [-21.8, -18.5]         1.51
+ tuned vs mc:n_sims=200         tuned     80     20    0.25 0.212 [0.137, 0.314] 42.3 [40.7, 43.9]    -7.0 [-8.9, -5.1]         1.78
+ tuned vs mc:n_sims=200 mc:n_sims=200     80     20    0.25 0.262 [0.179, 0.368] 42.5 [41.5, 43.4]    -6.2 [-7.1, -5.2]       881.54
+        tuned vs random         tuned     80     20    0.25 0.988 [0.932, 0.998] 52.4 [50.7, 54.0] +21.9 [+19.5, +24.2]         1.65
+        tuned vs random        random     80     20    0.25 0.004 [0.000, 0.053] 23.6 [22.7, 24.5] -28.8 [-30.9, -26.8]         0.00
+
+saved to results\final\round_robin_4p
+--- done in 511s
+--- [final 8/17] python scripts/run_tournament.py --agents random greedy tuned mc:n_sims=200 --players 5 --seeds 20 --seed-set eval --frozen results/FROZEN.json --log-decisions --out results/final/round_robin_5p
+12 matchup(s) x 20 eval deals x 5 rotations = 1200 games on 31 process(es)
+  60/1200 games  2s elapsed, ~46s left
+  120/1200 games  3s elapsed, ~26s left
+  180/1200 games  3s elapsed, ~18s left
+  240/1200 games  4s elapsed, ~14s left
+  300/1200 games  4s elapsed, ~12s left
+  360/1200 games  7s elapsed, ~15s left
+  420/1200 games  312s elapsed, ~579s left
+  480/1200 games  333s elapsed, ~499s left
+  540/1200 games  335s elapsed, ~409s left
+  600/1200 games  337s elapsed, ~337s left
+  660/1200 games  340s elapsed, ~278s left
+  720/1200 games  356s elapsed, ~237s left
+  780/1200 games  647s elapsed, ~348s left
+  840/1200 games  702s elapsed, ~301s left
+  900/1200 games  760s elapsed, ~253s left
+  960/1200 games  823s elapsed, ~206s left
+  1020/1200 games  887s elapsed, ~157s left
+  1080/1200 games  941s elapsed, ~105s left
+  1140/1200 games  967s elapsed, ~51s left
+  1200/1200 games  1008s elapsed, ~0s left
+
+                matchup         agent  games  deals  chance             win_rate        mean_score          mean_margin  ms_per_move
+greedy vs mc:n_sims=200        greedy    100     20     0.2 0.020 [0.006, 0.070] 34.5 [33.0, 36.1] -16.8 [-18.1, -15.4]         2.02
+greedy vs mc:n_sims=200 mc:n_sims=200    100     20     0.2 0.245 [0.171, 0.338] 43.5 [42.4, 44.6]    -6.5 [-7.3, -5.8]      1109.78
+       greedy vs random        greedy    100     20     0.2 0.820 [0.733, 0.883] 42.8 [41.1, 44.5]   +9.0 [+7.0, +10.9]         1.76
+       greedy vs random        random    100     20     0.2 0.045 [0.019, 0.105] 24.4 [23.7, 25.2] -19.0 [-21.0, -17.1]         0.00
+        greedy vs tuned        greedy    100     20     0.2 0.030 [0.010, 0.085] 35.1 [33.8, 36.3] -17.4 [-19.0, -15.7]         2.23
+        greedy vs tuned         tuned    100     20     0.2 0.243 [0.169, 0.335] 44.2 [43.1, 45.2]    -6.9 [-7.6, -6.2]         2.17
+mc:n_sims=200 vs greedy mc:n_sims=200    100     20     0.2 0.830 [0.745, 0.891] 49.8 [47.5, 52.1]  +10.4 [+8.5, +12.2]       977.03
+mc:n_sims=200 vs greedy        greedy    100     20     0.2 0.043 [0.017, 0.102] 29.8 [28.8, 30.9] -20.7 [-22.7, -18.7]         1.63
+mc:n_sims=200 vs random mc:n_sims=200    100     20     0.2 0.990 [0.945, 0.998] 53.9 [52.3, 55.5] +22.2 [+20.4, +24.1]      1027.46
+mc:n_sims=200 vs random        random    100     20     0.2 0.003 [0.000, 0.042] 24.1 [23.4, 24.7] -29.8 [-31.5, -28.2]         0.00
+ mc:n_sims=200 vs tuned mc:n_sims=200    100     20     0.2 0.385 [0.294, 0.484] 45.5 [44.0, 47.0]    -4.3 [-6.5, -2.1]      1027.28
+ mc:n_sims=200 vs tuned         tuned    100     20     0.2 0.154 [0.096, 0.237] 42.2 [41.2, 43.3]    -9.1 [-9.9, -8.3]         1.92
+       random vs greedy        random    100     20     0.2 0.010 [0.002, 0.055] 18.9 [17.6, 20.1] -25.3 [-27.5, -23.0]         0.00
+       random vs greedy        greedy    100     20     0.2 0.247 [0.173, 0.340] 32.3 [31.2, 33.4]  -10.0 [-10.7, -9.3]         1.55
+random vs mc:n_sims=200        random    100     20     0.2 0.000 [0.000, 0.161] 19.9 [18.9, 21.0] -32.8 [-34.2, -31.4]         0.01
+random vs mc:n_sims=200 mc:n_sims=200    100     20     0.2 0.250 [0.175, 0.343] 43.8 [42.9, 44.8]    -7.3 [-7.8, -6.8]      1120.42
+        random vs tuned        random    100     20     0.2 0.000 [0.000, 0.161] 19.8 [18.7, 20.9] -34.7 [-36.4, -33.1]         0.00
+        random vs tuned         tuned    100     20     0.2 0.250 [0.175, 0.343] 44.7 [43.7, 45.8]    -7.9 [-8.5, -7.4]         2.08
+        tuned vs greedy         tuned    100     20     0.2 0.830 [0.734, 0.896] 50.1 [48.2, 51.9]   +9.9 [+7.6, +12.1]         1.94
+        tuned vs greedy        greedy    100     20     0.2 0.043 [0.017, 0.102] 29.8 [29.0, 30.7] -21.0 [-22.7, -19.4]         1.64
+ tuned vs mc:n_sims=200         tuned    100     20     0.2 0.130 [0.074, 0.217] 41.1 [39.4, 42.8]   -9.4 [-11.3, -7.6]         1.99
+ tuned vs mc:n_sims=200 mc:n_sims=200    100     20     0.2 0.218 [0.148, 0.308] 42.6 [41.9, 43.4]    -7.5 [-8.2, -6.8]      1124.22
+        tuned vs random         tuned    100     20     0.2 0.970 [0.915, 0.990] 53.8 [52.2, 55.4] +21.9 [+19.7, +24.0]         2.07
+        tuned vs random        random    100     20     0.2 0.008 [0.001, 0.050] 24.2 [23.6, 24.8] -29.7 [-31.5, -27.9]         0.00
+
+saved to results\final\round_robin_5p
+--- done in 1014s
+--- [final 9/17] python scripts/run_tournament.py --agents random greedy tuned mc:n_sims=200 --players 6 --seeds 20 --seed-set eval --frozen results/FROZEN.json --log-decisions --out results/final/round_robin_6p
+12 matchup(s) x 20 eval deals x 6 rotations = 1440 games on 31 process(es)
+  72/1440 games  3s elapsed, ~48s left
+  144/1440 games  3s elapsed, ~29s left
+  216/1440 games  4s elapsed, ~21s left
+  288/1440 games  4s elapsed, ~17s left
+  360/1440 games  5s elapsed, ~15s left
+  432/1440 games  9s elapsed, ~20s left
+  504/1440 games  635s elapsed, ~1179s left
+  576/1440 games  683s elapsed, ~1025s left
+  648/1440 games  686s elapsed, ~838s left
+  720/1440 games  688s elapsed, ~688s left
+  792/1440 games  691s elapsed, ~566s left
+  864/1440 games  708s elapsed, ~472s left
+  936/1440 games  1358s elapsed, ~731s left
+  1008/1440 games  1402s elapsed, ~601s left
+  1080/1440 games  1499s elapsed, ~500s left
+  1152/1440 games  1581s elapsed, ~395s left
+  1224/1440 games  1635s elapsed, ~289s left
+  1296/1440 games  1742s elapsed, ~194s left
+  1368/1440 games  1812s elapsed, ~95s left
+  1440/1440 games  1966s elapsed, ~0s left
+
+                matchup         agent  games  deals   chance             win_rate        mean_score          mean_margin  ms_per_move
+greedy vs mc:n_sims=200        greedy    120     20 0.166667 0.000 [0.000, 0.161] 34.3 [33.1, 35.6] -19.6 [-21.3, -17.8]         2.30
+greedy vs mc:n_sims=200 mc:n_sims=200    120     20 0.166667 0.200 [0.138, 0.280] 44.2 [43.4, 45.0]    -8.6 [-9.3, -7.8]      1483.28
+       greedy vs random        greedy    120     20 0.166667 0.808 [0.717, 0.875] 45.6 [44.0, 47.2]  +10.5 [+8.2, +12.8]         2.02
+       greedy vs random        random    120     20 0.166667 0.038 [0.016, 0.089] 24.4 [23.6, 25.3] -21.7 [-23.6, -19.8]         0.00
+        greedy vs tuned        greedy    120     20 0.166667 0.017 [0.005, 0.059] 34.0 [32.4, 35.7] -20.3 [-22.4, -18.2]         2.24
+        greedy vs tuned         tuned    120     20 0.166667 0.197 [0.135, 0.277] 44.2 [43.4, 45.0]    -9.1 [-9.7, -8.4]         2.27
+mc:n_sims=200 vs greedy mc:n_sims=200    120     20 0.166667 0.883 [0.814, 0.929] 52.4 [50.8, 53.9]  +11.5 [+9.2, +13.9]      1164.59
+mc:n_sims=200 vs greedy        greedy    120     20 0.166667 0.023 [0.008, 0.069] 30.4 [29.5, 31.3] -22.7 [-24.4, -21.0]         1.76
+mc:n_sims=200 vs random mc:n_sims=200    120     20 0.166667 1.000 [0.839, 1.000] 57.0 [55.6, 58.5] +22.9 [+21.3, +24.5]      1288.01
+mc:n_sims=200 vs random        random    120     20 0.166667 0.000 [0.000, 0.161] 25.0 [24.4, 25.5] -32.0 [-33.4, -30.7]         0.00
+ mc:n_sims=200 vs tuned mc:n_sims=200    120     20 0.166667 0.292 [0.218, 0.378] 45.9 [44.2, 47.6]    -6.4 [-8.6, -4.2]      1317.78
+ mc:n_sims=200 vs tuned         tuned    120     20 0.166667 0.142 [0.090, 0.215] 42.7 [42.0, 43.4]  -10.7 [-11.5, -9.8]         2.16
+       random vs greedy        random    120     20 0.166667 0.000 [0.000, 0.161] 17.5 [16.0, 18.9] -26.5 [-29.1, -24.0]         0.00
+       random vs greedy        greedy    120     20 0.166667 0.200 [0.138, 0.280] 31.9 [31.1, 32.8]  -10.8 [-11.8, -9.8]         1.59
+random vs mc:n_sims=200        random    120     20 0.166667 0.000 [0.000, 0.161] 21.0 [20.3, 21.8] -33.1 [-34.5, -31.6]         0.00
+random vs mc:n_sims=200 mc:n_sims=200    120     20 0.166667 0.200 [0.138, 0.280] 44.9 [44.1, 45.6]    -8.2 [-8.9, -7.6]      1469.49
+        random vs tuned        random    120     20 0.166667 0.000 [0.000, 0.161] 19.6 [18.5, 20.8] -35.4 [-36.7, -34.2]         0.00
+        random vs tuned         tuned    120     20 0.166667 0.200 [0.138, 0.280] 44.4 [43.7, 45.0]   -9.4 [-10.1, -8.6]         2.17
+        tuned vs greedy         tuned    120     20 0.166667 0.800 [0.720, 0.862] 48.7 [47.2, 50.3]   +8.5 [+6.6, +10.3]         2.15
+        tuned vs greedy        greedy    120     20 0.166667 0.040 [0.017, 0.092] 29.7 [29.1, 30.3] -20.1 [-21.4, -18.8]         1.81
+ tuned vs mc:n_sims=200         tuned    120     20 0.166667 0.117 [0.071, 0.186] 43.6 [42.3, 44.9]   -9.9 [-11.3, -8.5]         2.25
+ tuned vs mc:n_sims=200 mc:n_sims=200    120     20 0.166667 0.177 [0.119, 0.255] 44.5 [43.7, 45.2]    -8.8 [-9.4, -8.3]      1438.88
+        tuned vs random         tuned    120     20 0.166667 0.975 [0.929, 0.991] 55.4 [54.0, 56.7] +20.7 [+19.0, +22.3]         2.30
+        tuned vs random        random    120     20 0.166667 0.005 [0.001, 0.040] 25.1 [24.3, 25.8] -30.4 [-31.8, -28.9]         0.00
+
+saved to results\final\round_robin_6p
+--- done in 1975s
+--- [final 10/17] python scripts/run_tournament.py --agents random greedy tuned mc:n_sims=200 --players 7 --seeds 20 --seed-set eval --frozen results/FROZEN.json --log-decisions --out results/final/round_robin_7p
+12 matchup(s) x 20 eval deals x 7 rotations = 1680 games on 31 process(es)
+  84/1680 games  3s elapsed, ~57s left
+  168/1680 games  4s elapsed, ~35s left
+  252/1680 games  5s elapsed, ~27s left
+  336/1680 games  5s elapsed, ~22s left
+  420/1680 games  7s elapsed, ~22s left
+  504/1680 games  12s elapsed, ~27s left
+  588/1680 games  976s elapsed, ~1813s left
+  672/1680 games  1022s elapsed, ~1532s left
+  756/1680 games  1025s elapsed, ~1252s left
+  840/1680 games  1031s elapsed, ~1031s left
+  924/1680 games  1035s elapsed, ~847s left
+  1008/1680 games  1087s elapsed, ~725s left
+  1092/1680 games  1991s elapsed, ~1072s left
+  1176/1680 games  2100s elapsed, ~900s left
+  1260/1680 games  2186s elapsed, ~729s left
+  1344/1680 games  2291s elapsed, ~573s left
+  1428/1680 games  2400s elapsed, ~424s left
+  1512/1680 games  2468s elapsed, ~274s left
+  1596/1680 games  2555s elapsed, ~134s left
+  1680/1680 games  2794s elapsed, ~0s left
+
+                matchup         agent  games  deals   chance             win_rate        mean_score          mean_margin  ms_per_move
+greedy vs mc:n_sims=200        greedy    140     20 0.142857 0.036 [0.014, 0.088] 34.4 [32.8, 36.0] -18.5 [-20.2, -16.8]         2.27
+greedy vs mc:n_sims=200 mc:n_sims=200    140     20 0.142857 0.161 [0.109, 0.230] 42.8 [42.1, 43.4]   -9.5 [-10.2, -8.9]      1529.97
+       greedy vs random        greedy    140     20 0.142857 0.807 [0.727, 0.868] 43.0 [41.6, 44.4]    +7.6 [+5.4, +9.8]         2.22
+       greedy vs random        random    140     20 0.142857 0.032 [0.013, 0.076] 24.2 [23.4, 24.9] -19.8 [-21.5, -18.1]         0.00
+        greedy vs tuned        greedy    140     20 0.142857 0.007 [0.001, 0.040] 34.4 [33.2, 35.6] -20.8 [-23.0, -18.6]         2.32
+        greedy vs tuned         tuned    140     20 0.142857 0.165 [0.113, 0.236] 44.4 [43.7, 45.1]  -10.1 [-10.9, -9.3]         2.40
+mc:n_sims=200 vs greedy mc:n_sims=200    140     20 0.142857 0.793 [0.694, 0.866] 49.7 [47.3, 52.0]   +8.4 [+6.2, +10.6]      1254.19
+mc:n_sims=200 vs greedy        greedy    140     20 0.142857 0.035 [0.015, 0.079] 30.0 [29.4, 30.6] -20.9 [-22.5, -19.4]         1.80
+mc:n_sims=200 vs random mc:n_sims=200    140     20 0.142857 0.957 [0.895, 0.983] 53.5 [51.6, 55.3] +19.1 [+16.8, +21.4]      1399.94
+mc:n_sims=200 vs random        random    140     20 0.142857 0.007 [0.001, 0.039] 24.4 [23.8, 25.0] -29.2 [-31.0, -27.4]         0.00
+ mc:n_sims=200 vs tuned mc:n_sims=200    140     20 0.142857 0.236 [0.173, 0.312] 46.5 [45.3, 47.7]   -8.7 [-10.5, -6.8]      1362.46
+ mc:n_sims=200 vs tuned         tuned    140     20 0.142857 0.127 [0.082, 0.193] 43.4 [42.7, 44.2] -12.4 [-13.2, -11.7]         2.13
+       random vs greedy        random    140     20 0.142857 0.014 [0.004, 0.051] 17.5 [16.2, 18.8] -26.5 [-28.3, -24.7]         0.00
+       random vs greedy        greedy    140     20 0.142857 0.164 [0.112, 0.234] 31.6 [30.9, 32.2] -11.4 [-12.3, -10.5]         1.63
+random vs mc:n_sims=200        random    140     20 0.142857 0.000 [0.000, 0.161] 18.6 [17.6, 19.5] -36.6 [-38.0, -35.1]         0.00
+random vs mc:n_sims=200 mc:n_sims=200    140     20 0.142857 0.167 [0.114, 0.237] 44.3 [43.6, 45.0]  -10.0 [-10.6, -9.4]      1551.39
+        random vs tuned        random    140     20 0.142857 0.000 [0.000, 0.161] 20.5 [19.7, 21.3] -35.4 [-37.0, -33.9]         0.00
+        random vs tuned         tuned    140     20 0.142857 0.167 [0.114, 0.237] 44.5 [44.0, 45.1]  -10.4 [-11.4, -9.5]         2.31
+        tuned vs greedy         tuned    140     20 0.142857 0.757 [0.680, 0.821] 48.6 [47.0, 50.1]    +7.3 [+5.5, +9.1]         2.12
+        tuned vs greedy        greedy    140     20 0.142857 0.040 [0.018, 0.087] 30.0 [29.4, 30.7] -19.9 [-21.2, -18.6]         1.76
+ tuned vs mc:n_sims=200         tuned    140     20 0.142857 0.071 [0.039, 0.126] 42.0 [40.8, 43.2] -11.8 [-13.5, -10.1]         2.13
+ tuned vs mc:n_sims=200 mc:n_sims=200    140     20 0.142857 0.155 [0.104, 0.224] 43.4 [42.9, 44.0]  -10.0 [-10.7, -9.4]      1452.09
+        tuned vs random         tuned    140     20 0.142857 0.993 [0.960, 0.999] 54.4 [53.4, 55.4] +19.3 [+17.6, +21.0]         2.20
+        tuned vs random        random    140     20 0.142857 0.001 [0.000, 0.029] 24.7 [23.9, 25.5] -29.8 [-31.0, -28.5]         0.00
+
+saved to results\final\round_robin_7p
+--- done in 2804s
+--- [final 11/17] python scripts/run_tournament.py --mode mixed --agents random greedy tuned mc:n_sims=200 --players 4 --seeds 200 --seed-set eval --frozen results/FROZEN.json --log-decisions --out results/final/mixed_4p
+1 matchup(s) x 200 eval deals x 4 rotations = 800 games on 31 process(es)
+  40/800 games  43s elapsed, ~826s left
+  80/800 games  46s elapsed, ~418s left
+  120/800 games  85s elapsed, ~480s left
+  160/800 games  89s elapsed, ~355s left
+  200/800 games  125s elapsed, ~376s left
+  240/800 games  129s elapsed, ~302s left
+  280/800 games  162s elapsed, ~300s left
+  320/800 games  171s elapsed, ~256s left
+  360/800 games  177s elapsed, ~216s left
+  400/800 games  213s elapsed, ~213s left
+  440/800 games  217s elapsed, ~178s left
+  480/800 games  251s elapsed, ~167s left
+  520/800 games  257s elapsed, ~138s left
+  560/800 games  289s elapsed, ~124s left
+  600/800 games  298s elapsed, ~99s left
+  640/800 games  305s elapsed, ~76s left
+  680/800 games  339s elapsed, ~60s left
+  720/800 games  346s elapsed, ~38s left
+  760/800 games  371s elapsed, ~20s left
+  800/800 games  376s elapsed, ~0s left
+
+matchup         agent  games  deals  chance             win_rate        mean_score          mean_margin  ms_per_move
+  mixed        random    800    200    0.25 0.000 [0.000, 0.019] 19.7 [19.3, 20.2] -33.1 [-33.7, -32.5]         0.00
+  mixed        greedy    800    200    0.25 0.044 [0.031, 0.061] 37.6 [37.1, 38.1] -15.1 [-15.7, -14.5]         1.55
+  mixed         tuned    800    200    0.25 0.286 [0.256, 0.319] 44.6 [44.0, 45.1]    -6.1 [-6.9, -5.4]         1.53
+  mixed mc:n_sims=200    800    200    0.25 0.670 [0.637, 0.702] 50.1 [49.5, 50.7]    +3.9 [+3.2, +4.6]       761.45
+
+Paired differences (same games, clustered by deal):
+matchup agent_a       agent_b  games  deals           win_rate_diff                margin_diff
+  mixed  random        greedy    800    200 -0.044 [-0.058, -0.029] -18.020 [-18.708, -17.332]
+  mixed  random         tuned    800    200 -0.286 [-0.318, -0.255] -26.974 [-27.832, -26.116]
+  mixed  random mc:n_sims=200    800    200 -0.670 [-0.703, -0.637] -37.045 [-38.055, -36.035]
+  mixed  greedy         tuned    800    200 -0.242 [-0.279, -0.206]    -8.954 [-9.885, -8.023]
+  mixed  greedy mc:n_sims=200    800    200 -0.626 [-0.666, -0.587] -19.025 [-20.091, -17.959]
+  mixed   tuned mc:n_sims=200    800    200 -0.384 [-0.446, -0.321]  -10.071 [-11.476, -8.667]
+
+saved to results\final\mixed_4p
+--- done in 379s
+--- [final 12/17] python scripts/run_tournament.py --mode mixed --agents mc:n_sims=25 greedy greedy greedy --players 4 --seeds 50 --seed-set eval --frozen results/FROZEN.json --descriptive --out results/final/mc_budget/n_sims_25
+1 matchup(s) x 50 eval deals x 4 rotations = 200 games on 31 process(es)
+  10/200 games  3s elapsed, ~61s left
+  20/200 games  4s elapsed, ~32s left
+  30/200 games  4s elapsed, ~22s left
+  40/200 games  5s elapsed, ~20s left
+  50/200 games  5s elapsed, ~16s left
+  60/200 games  6s elapsed, ~13s left
+  70/200 games  7s elapsed, ~12s left
+  80/200 games  7s elapsed, ~10s left
+  90/200 games  7s elapsed, ~9s left
+  100/200 games  8s elapsed, ~8s left
+  110/200 games  9s elapsed, ~7s left
+  120/200 games  9s elapsed, ~6s left
+  130/200 games  10s elapsed, ~5s left
+  140/200 games  10s elapsed, ~4s left
+  150/200 games  10s elapsed, ~3s left
+  160/200 games  12s elapsed, ~3s left
+  170/200 games  12s elapsed, ~2s left
+  180/200 games  12s elapsed, ~1s left
+  190/200 games  13s elapsed, ~1s left
+  200/200 games  13s elapsed, ~0s left
+
+matchup        agent  games  deals  chance             win_rate        mean_score        mean_margin  ms_per_move
+  mixed mc:n_sims=25    200     50    0.25 0.400 [0.331, 0.473] 35.5 [34.2, 36.9]  -4.1 [-5.7, -2.5]        87.26
+  mixed       greedy    200     50    0.25 0.200 [0.150, 0.261] 31.6 [30.9, 32.4] -9.5 [-10.2, -8.8]         1.30
+
+Paired differences (same games, clustered by deal):
+matchup      agent_a agent_b  games  deals           win_rate_diff             margin_diff
+  mixed mc:n_sims=25  greedy    200     50 +0.200 [+0.102, +0.298] +5.428 [+3.361, +7.495]
+
+saved to results\final\mc_budget\n_sims_25
+--- done in 14s
+--- [final 13/17] python scripts/run_tournament.py --mode mixed --agents mc:n_sims=50 greedy greedy greedy --players 4 --seeds 50 --seed-set eval --frozen results/FROZEN.json --descriptive --out results/final/mc_budget/n_sims_50
+1 matchup(s) x 50 eval deals x 4 rotations = 200 games on 31 process(es)
+  10/200 games  5s elapsed, ~93s left
+  20/200 games  5s elapsed, ~47s left
+  30/200 games  6s elapsed, ~33s left
+  40/200 games  8s elapsed, ~32s left
+  50/200 games  8s elapsed, ~25s left
+  60/200 games  9s elapsed, ~21s left
+  70/200 games  11s elapsed, ~21s left
+  80/200 games  12s elapsed, ~18s left
+  90/200 games  12s elapsed, ~15s left
+  100/200 games  15s elapsed, ~15s left
+  110/200 games  15s elapsed, ~12s left
+  120/200 games  15s elapsed, ~10s left
+  130/200 games  18s elapsed, ~10s left
+  140/200 games  18s elapsed, ~8s left
+  150/200 games  19s elapsed, ~6s left
+  160/200 games  21s elapsed, ~5s left
+  170/200 games  22s elapsed, ~4s left
+  180/200 games  22s elapsed, ~2s left
+  190/200 games  23s elapsed, ~1s left
+  200/200 games  24s elapsed, ~0s left
+
+matchup        agent  games  deals  chance             win_rate        mean_score         mean_margin  ms_per_move
+  mixed mc:n_sims=50    200     50    0.25 0.530 [0.459, 0.600] 38.9 [37.4, 40.4]   -0.0 [-1.6, +1.6]       173.76
+  mixed       greedy    200     50    0.25 0.157 [0.113, 0.213] 31.6 [31.0, 32.2] -10.9 [-12.0, -9.9]         1.32
+
+Paired differences (same games, clustered by deal):
+matchup      agent_a agent_b  games  deals           win_rate_diff               margin_diff
+  mixed mc:n_sims=50  greedy    200     50 +0.373 [+0.276, +0.470] +10.868 [+8.390, +13.347]
+
+saved to results\final\mc_budget\n_sims_50
+--- done in 25s
+--- [final 14/17] python scripts/run_tournament.py --mode mixed --agents mc:n_sims=100 greedy greedy greedy --players 4 --seeds 50 --seed-set eval --frozen results/FROZEN.json --descriptive --out results/final/mc_budget/n_sims_100
+1 matchup(s) x 50 eval deals x 4 rotations = 200 games on 31 process(es)
+  10/200 games  8s elapsed, ~153s left
+  20/200 games  8s elapsed, ~76s left
+  30/200 games  10s elapsed, ~56s left
+  40/200 games  14s elapsed, ~57s left
+  50/200 games  15s elapsed, ~46s left
+  60/200 games  17s elapsed, ~39s left
+  70/200 games  21s elapsed, ~39s left
+  80/200 games  22s elapsed, ~33s left
+  90/200 games  24s elapsed, ~29s left
+  100/200 games  27s elapsed, ~27s left
+  110/200 games  28s elapsed, ~23s left
+  120/200 games  30s elapsed, ~20s left
+  130/200 games  34s elapsed, ~18s left
+  140/200 games  35s elapsed, ~15s left
+  150/200 games  36s elapsed, ~12s left
+  160/200 games  40s elapsed, ~10s left
+  170/200 games  42s elapsed, ~7s left
+  180/200 games  42s elapsed, ~5s left
+  190/200 games  45s elapsed, ~2s left
+  200/200 games  46s elapsed, ~0s left
+
+matchup         agent  games  deals  chance             win_rate        mean_score          mean_margin  ms_per_move
+  mixed mc:n_sims=100    200     50    0.25 0.740 [0.671, 0.799] 44.8 [43.4, 46.1]    +5.6 [+4.1, +7.1]       354.21
+  mixed        greedy    200     50    0.25 0.087 [0.055, 0.134] 31.3 [30.6, 32.0] -15.1 [-16.0, -14.1]         1.33
+
+Paired differences (same games, clustered by deal):
+matchup       agent_a agent_b  games  deals           win_rate_diff                margin_diff
+  mixed mc:n_sims=100  greedy    200     50 +0.653 [+0.566, +0.741] +20.685 [+18.338, +23.032]
+
+saved to results\final\mc_budget\n_sims_100
+--- done in 47s
+--- [final 15/17] python scripts/run_tournament.py --mode mixed --agents mc:n_sims=200 greedy greedy greedy --players 4 --seeds 50 --seed-set eval --frozen results/FROZEN.json --descriptive --out results/final/mc_budget/n_sims_200
+1 matchup(s) x 50 eval deals x 4 rotations = 200 games on 31 process(es)
+  10/200 games  14s elapsed, ~271s left
+  20/200 games  15s elapsed, ~137s left
+  30/200 games  18s elapsed, ~101s left
+  40/200 games  27s elapsed, ~109s left
+  50/200 games  29s elapsed, ~87s left
+  60/200 games  32s elapsed, ~74s left
+  70/200 games  40s elapsed, ~75s left
+  80/200 games  42s elapsed, ~63s left
+  90/200 games  45s elapsed, ~54s left
+  100/200 games  54s elapsed, ~54s left
+  110/200 games  56s elapsed, ~46s left
+  120/200 games  58s elapsed, ~39s left
+  130/200 games  68s elapsed, ~36s left
+  140/200 games  69s elapsed, ~30s left
+  150/200 games  71s elapsed, ~24s left
+  160/200 games  80s elapsed, ~20s left
+  170/200 games  82s elapsed, ~14s left
+  180/200 games  84s elapsed, ~9s left
+  190/200 games  89s elapsed, ~5s left
+  200/200 games  91s elapsed, ~0s left
+
+matchup         agent  games  deals  chance             win_rate        mean_score          mean_margin  ms_per_move
+  mixed mc:n_sims=200    200     50    0.25 0.835 [0.777, 0.880] 48.0 [46.6, 49.3]   +9.3 [+7.9, +10.7]       714.29
+  mixed        greedy    200     50    0.25 0.055 [0.031, 0.096] 31.2 [30.6, 31.8] -17.6 [-18.7, -16.5]         1.34
+
+Paired differences (same games, clustered by deal):
+matchup       agent_a agent_b  games  deals           win_rate_diff                margin_diff
+  mixed mc:n_sims=200  greedy    200     50 +0.780 [+0.721, +0.839] +26.905 [+24.494, +29.316]
+
+saved to results\final\mc_budget\n_sims_200
+--- done in 92s
+--- [final 16/17] python scripts/run_tournament.py --mode mixed --agents mc:n_sims=400 greedy greedy greedy --players 4 --seeds 50 --seed-set eval --frozen results/FROZEN.json --descriptive --out results/final/mc_budget/n_sims_400
+1 matchup(s) x 50 eval deals x 4 rotations = 200 games on 31 process(es)
+  10/200 games  27s elapsed, ~509s left
+  20/200 games  28s elapsed, ~254s left
+  30/200 games  33s elapsed, ~185s left
+  40/200 games  53s elapsed, ~213s left
+  50/200 games  57s elapsed, ~170s left
+  60/200 games  62s elapsed, ~145s left
+  70/200 games  80s elapsed, ~149s left
+  80/200 games  83s elapsed, ~124s left
+  90/200 games  90s elapsed, ~110s left
+  100/200 games  105s elapsed, ~105s left
+  110/200 games  110s elapsed, ~90s left
+  120/200 games  114s elapsed, ~76s left
+  130/200 games  134s elapsed, ~72s left
+  140/200 games  137s elapsed, ~59s left
+  150/200 games  142s elapsed, ~47s left
+  160/200 games  159s elapsed, ~40s left
+  170/200 games  164s elapsed, ~29s left
+  180/200 games  167s elapsed, ~19s left
+  190/200 games  178s elapsed, ~9s left
+  200/200 games  183s elapsed, ~0s left
+
+matchup         agent  games  deals  chance             win_rate        mean_score          mean_margin  ms_per_move
+  mixed mc:n_sims=400    200     50    0.25 0.930 [0.886, 0.958] 52.1 [50.7, 53.6] +14.0 [+12.6, +15.4]      1449.88
+  mixed        greedy    200     50    0.25 0.023 [0.010, 0.055] 31.0 [30.3, 31.6] -21.5 [-22.6, -20.4]         1.36
+
+Paired differences (same games, clustered by deal):
+matchup       agent_a agent_b  games  deals           win_rate_diff                margin_diff
+  mixed mc:n_sims=400  greedy    200     50 +0.907 [+0.864, +0.950] +35.505 [+33.031, +37.979]
+
+saved to results\final\mc_budget\n_sims_400
+--- done in 184s
+--- [final 17/17] python scripts/run_tournament.py --mode mixed --agents mc:n_sims=800 greedy greedy greedy --players 4 --seeds 50 --seed-set eval --frozen results/FROZEN.json --descriptive --out results/final/mc_budget/n_sims_800
+1 matchup(s) x 50 eval deals x 4 rotations = 200 games on 31 process(es)
+  10/200 games  54s elapsed, ~1024s left
+  20/200 games  56s elapsed, ~505s left
+  30/200 games  62s elapsed, ~351s left
+  40/200 games  106s elapsed, ~425s left
+  50/200 games  112s elapsed, ~336s left
+  60/200 games  120s elapsed, ~281s left
+  70/200 games  161s elapsed, ~299s left
+  80/200 games  166s elapsed, ~250s left
+  90/200 games  179s elapsed, ~218s left
+  100/200 games  211s elapsed, ~211s left
+  110/200 games  220s elapsed, ~180s left
+  120/200 games  230s elapsed, ~153s left
+  130/200 games  268s elapsed, ~144s left
+  140/200 games  273s elapsed, ~117s left
+  150/200 games  281s elapsed, ~94s left
+  160/200 games  320s elapsed, ~80s left
+  170/200 games  326s elapsed, ~58s left
+  180/200 games  335s elapsed, ~37s left
+  190/200 games  356s elapsed, ~19s left
+  200/200 games  365s elapsed, ~0s left
+
+matchup         agent  games  deals  chance             win_rate        mean_score          mean_margin  ms_per_move
+  mixed mc:n_sims=800    200     50    0.25 0.950 [0.909, 0.973] 54.4 [53.0, 55.8] +15.5 [+14.2, +16.8]      2910.59
+  mixed        greedy    200     50    0.25 0.017 [0.006, 0.046] 31.4 [30.6, 32.1] -23.1 [-24.4, -21.9]         1.40
+
+Paired differences (same games, clustered by deal):
+matchup       agent_a agent_b  games  deals           win_rate_diff                margin_diff
+  mixed mc:n_sims=800  greedy    200     50 +0.933 [+0.891, +0.976] +38.637 [+36.208, +41.065]
+
+saved to results\final\mc_budget\n_sims_800
+--- done in 366s
+--- [benchmark 1/2] python scripts/benchmark.py --players 4 --agents greedy tuned mc:n_sims=25 mc:n_sims=50 mc:n_sims=100 mc:n_sims=200 mc:n_sims=400 mc:n_sims=800 --out results/final/benchmark_4p.csv
+{'measure': 'ms per random self-play game', 'agent': 'random x4', 'n_players': 4, 'games': 200, 'mean_ms': 2.1545099998365913, 'mean_ms_lo': 2.0428512387783124, 'mean_ms_hi': 2.26616876089487, 'min_ms': 1.4497000011033379, 'max_ms': 7.058799998048926}
+{'measure': 'ms per decision (seat 1)', 'agent': 'greedy', 'n_players': 4, 'games': 10, 'mean_ms': 0.6601305555806094, 'mean_ms_lo': 0.5761722417941858, 'mean_ms_hi': 0.744088869367033, 'min_ms': 0.5128999999012902, 'max_ms': 0.8661000002676803}
+{'measure': 'ms per decision (seat 1)', 'agent': 'tuned', 'n_players': 4, 'games': 10, 'mean_ms': 0.7513338890728645, 'mean_ms_lo': 0.6616217065943264, 'mean_ms_hi': 0.8410460715514025, 'min_ms': 0.623861111509743, 'max_ms': 1.064266666920351}
+{'measure': 'ms per decision (seat 1)', 'agent': 'mc:n_sims=25', 'n_players': 4, 'games': 10, 'mean_ms': 50.179659912172035, 'mean_ms_lo': 46.42018229877881, 'mean_ms_hi': 53.93913752556526, 'min_ms': 43.645115789235874, 'max_ms': 60.67457222222098}
+{'measure': 'ms per decision (seat 1)', 'agent': 'mc:n_sims=50', 'n_players': 4, 'games': 10, 'mean_ms': 98.80742546801235, 'mean_ms_lo': 89.77061911210242, 'mean_ms_hi': 107.84423182392229, 'min_ms': 90.17604999947555, 'max_ms': 128.82578888962192}
+{'measure': 'ms per decision (seat 1)', 'agent': 'mc:n_sims=100', 'n_players': 4, 'games': 10, 'mean_ms': 192.00654248539354, 'mean_ms_lo': 178.0773233053972, 'mean_ms_hi': 205.9357616653899, 'min_ms': 172.34907368363469, 'max_ms': 244.38892777733497}
+{'measure': 'ms per decision (seat 1)', 'agent': 'mc:n_sims=200', 'n_players': 4, 'games': 10, 'mean_ms': 390.3118704387091, 'mean_ms_lo': 363.39589610406534, 'mean_ms_hi': 417.22784477335284, 'min_ms': 336.27415789516436, 'max_ms': 465.8993000001728}
+{'measure': 'ms per decision (seat 1)', 'agent': 'mc:n_sims=400', 'n_players': 4, 'games': 10, 'mean_ms': 789.4996902775467, 'mean_ms_lo': 724.6871278951058, 'mean_ms_hi': 854.3122526599876, 'min_ms': 624.1610249997393, 'max_ms': 974.509938888837}
+{'measure': 'ms per decision (seat 1)', 'agent': 'mc:n_sims=800', 'n_players': 4, 'games': 10, 'mean_ms': 1611.4961211112027, 'mean_ms_lo': 1504.566820318489, 'mean_ms_hi': 1718.4254219039165, 'min_ms': 1374.0472055550426, 'max_ms': 1929.8313000001347}
+
+                     measure         agent  n_players  games  mean_ms  mean_ms_lo  mean_ms_hi  min_ms  max_ms
+ms per random self-play game     random x4          4    200     2.15        2.04        2.27    1.45    7.06
+    ms per decision (seat 1)        greedy          4     10     0.66        0.58        0.74    0.51    0.87
+    ms per decision (seat 1)         tuned          4     10     0.75        0.66        0.84    0.62    1.06
+    ms per decision (seat 1)  mc:n_sims=25          4     10    50.18       46.42       53.94   43.65   60.67
+    ms per decision (seat 1)  mc:n_sims=50          4     10    98.81       89.77      107.84   90.18  128.83
+    ms per decision (seat 1) mc:n_sims=100          4     10   192.01      178.08      205.94  172.35  244.39
+    ms per decision (seat 1) mc:n_sims=200          4     10   390.31      363.40      417.23  336.27  465.90
+    ms per decision (seat 1) mc:n_sims=400          4     10   789.50      724.69      854.31  624.16  974.51
+    ms per decision (seat 1) mc:n_sims=800          4     10  1611.50     1504.57     1718.43 1374.05 1929.83
+--- done in 568s
+--- [benchmark 2/2] python scripts/benchmark.py --players 3 5 6 7 --agents greedy tuned mc:n_sims=200 --out results/final/benchmark_frozen_mc.csv
+{'measure': 'ms per random self-play game', 'agent': 'random x3', 'n_players': 3, 'games': 200, 'mean_ms': 1.6847855000378331, 'mean_ms_lo': 1.5880911744330335, 'mean_ms_hi': 1.7814798256426327, 'min_ms': 1.143899997259723, 'max_ms': 6.256900000153109}
+{'measure': 'ms per decision (seat 1)', 'agent': 'greedy', 'n_players': 3, 'games': 10, 'mean_ms': 0.5964923685033889, 'mean_ms_lo': 0.5097288027532632, 'mean_ms_hi': 0.6832559342535147, 'min_ms': 0.4412555554154096, 'max_ms': 0.8650444441526713}
+{'measure': 'ms per decision (seat 1)', 'agent': 'tuned', 'n_players': 3, 'games': 10, 'mean_ms': 0.5791172222315153, 'mean_ms_lo': 0.5066882664417568, 'mean_ms_hi': 0.6515461780212738, 'min_ms': 0.4496555561167446, 'max_ms': 0.7632222218995189}
+{'measure': 'ms per decision (seat 1)', 'agent': 'mc:n_sims=200', 'n_players': 3, 'games': 10, 'mean_ms': 300.4146367835102, 'mean_ms_lo': 282.5379287288535, 'mean_ms_hi': 318.29134483816694, 'min_ms': 267.9290722218057, 'max_ms': 356.91603333321433}
+{'measure': 'ms per random self-play game', 'agent': 'random x5', 'n_players': 5, 'games': 200, 'mean_ms': 2.7487439999822527, 'mean_ms_lo': 2.6313820187679102, 'mean_ms_hi': 2.866105981196595, 'min_ms': 1.902299998619128, 'max_ms': 7.3855000009643845}
+{'measure': 'ms per decision (seat 1)', 'agent': 'greedy', 'n_players': 5, 'games': 10, 'mean_ms': 0.7090111110705444, 'mean_ms_lo': 0.651758586766386, 'mean_ms_hi': 0.7662636353747028, 'min_ms': 0.6195611107007911, 'max_ms': 0.8324499999111544}
+{'measure': 'ms per decision (seat 1)', 'agent': 'tuned', 'n_players': 5, 'games': 10, 'mean_ms': 0.8101766666287504, 'mean_ms_lo': 0.7320856737296354, 'mean_ms_hi': 0.8882676595278655, 'min_ms': 0.6817388887914907, 'max_ms': 1.005244444159972}
+{'measure': 'ms per decision (seat 1)', 'agent': 'mc:n_sims=200', 'n_players': 5, 'games': 10, 'mean_ms': 472.08909128660537, 'mean_ms_lo': 455.77716247673465, 'mean_ms_hi': 488.4010200964761, 'min_ms': 433.5664210532406, 'max_ms': 512.605027777075}
+{'measure': 'ms per random self-play game', 'agent': 'random x6', 'n_players': 6, 'games': 200, 'mean_ms': 3.4913715001130186, 'mean_ms_lo': 3.3391748420531084, 'mean_ms_hi': 3.6435681581729287, 'min_ms': 2.2260000005189795, 'max_ms': 8.44620000134455}
+{'measure': 'ms per decision (seat 1)', 'agent': 'greedy', 'n_players': 6, 'games': 10, 'mean_ms': 0.832073333246323, 'mean_ms_lo': 0.7414406384746693, 'mean_ms_hi': 0.9227060280179767, 'min_ms': 0.6879222219140502, 'max_ms': 1.044555556493126}
+{'measure': 'ms per decision (seat 1)', 'agent': 'tuned', 'n_players': 6, 'games': 10, 'mean_ms': 0.8855772221472258, 'mean_ms_lo': 0.752462134603713, 'mean_ms_hi': 1.0186923096907385, 'min_ms': 0.7449722221887592, 'max_ms': 1.3783388888744714}
+{'measure': 'ms per decision (seat 1)', 'agent': 'mc:n_sims=200', 'n_players': 6, 'games': 10, 'mean_ms': 580.6397853216638, 'mean_ms_lo': 556.5445485984743, 'mean_ms_hi': 604.7350220448533, 'min_ms': 525.4185055558386, 'max_ms': 633.2422722223581}
+{'measure': 'ms per random self-play game', 'agent': 'random x7', 'n_players': 7, 'games': 200, 'mean_ms': 4.060305999846605, 'mean_ms_lo': 3.8833561223863304, 'mean_ms_hi': 4.23725587730688, 'min_ms': 2.59869999717921, 'max_ms': 10.103299999173032}
+{'measure': 'ms per decision (seat 1)', 'agent': 'greedy', 'n_players': 7, 'games': 10, 'mean_ms': 1.0396046490946815, 'mean_ms_lo': 0.840079568002079, 'mean_ms_hi': 1.2391297301872841, 'min_ms': 0.7125111110831818, 'max_ms': 1.656163157780324}
+{'measure': 'ms per decision (seat 1)', 'agent': 'tuned', 'n_players': 7, 'games': 10, 'mean_ms': 1.0988454385316362, 'mean_ms_lo': 0.9527014280784469, 'mean_ms_hi': 1.2449894489848254, 'min_ms': 0.7837499997549457, 'max_ms': 1.4367157899342649}
+{'measure': 'ms per decision (seat 1)', 'agent': 'mc:n_sims=200', 'n_players': 7, 'games': 10, 'mean_ms': 687.3050186350433, 'mean_ms_lo': 661.3758322512764, 'mean_ms_hi': 713.2342050188103, 'min_ms': 636.085328571339, 'max_ms': 750.3361166669088}
+
+                     measure         agent  n_players  games  mean_ms  mean_ms_lo  mean_ms_hi  min_ms  max_ms
+ms per random self-play game     random x3          3    200     1.68        1.59        1.78    1.14    6.26
+    ms per decision (seat 1)        greedy          3     10     0.60        0.51        0.68    0.44    0.87
+    ms per decision (seat 1)         tuned          3     10     0.58        0.51        0.65    0.45    0.76
+    ms per decision (seat 1) mc:n_sims=200          3     10   300.41      282.54      318.29  267.93  356.92
+ms per random self-play game     random x5          5    200     2.75        2.63        2.87    1.90    7.39
+    ms per decision (seat 1)        greedy          5     10     0.71        0.65        0.77    0.62    0.83
+    ms per decision (seat 1)         tuned          5     10     0.81        0.73        0.89    0.68    1.01
+    ms per decision (seat 1) mc:n_sims=200          5     10   472.09      455.78      488.40  433.57  512.61
+ms per random self-play game     random x6          6    200     3.49        3.34        3.64    2.23    8.45
+    ms per decision (seat 1)        greedy          6     10     0.83        0.74        0.92    0.69    1.04
+    ms per decision (seat 1)         tuned          6     10     0.89        0.75        1.02    0.74    1.38
+    ms per decision (seat 1) mc:n_sims=200          6     10   580.64      556.54      604.74  525.42  633.24
+ms per random self-play game     random x7          7    200     4.06        3.88        4.24    2.60   10.10
+    ms per decision (seat 1)        greedy          7     10     1.04        0.84        1.24    0.71    1.66
+    ms per decision (seat 1)         tuned          7     10     1.10        0.95        1.24    0.78    1.44
+    ms per decision (seat 1) mc:n_sims=200          7     10   687.31      661.38      713.23  636.09  750.34
+--- done in 377s
+=== ALL DONE in 162 min

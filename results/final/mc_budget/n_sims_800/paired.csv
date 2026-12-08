@@ -1,0 +1,2 @@
+matchup,agent_a,agent_b,games,deals,win_rate_diff,win_rate_diff_lo,win_rate_diff_hi,score_diff,score_diff_lo,score_diff_hi,margin_diff,margin_diff_lo,margin_diff_hi
+mixed,mc:n_sims=800,greedy,200,50,0.9333333333333332,0.8905376491797977,0.9761290174868688,23.00166666666667,21.732975906270575,24.270357427062763,38.63666666666666,36.20807870757941,41.065254625753916

@@ -102,11 +102,13 @@ class Player:
 
     # ------------------------------------------------------------------ trading
     def tradableAmount(self, resourceType):
-        """How many units of `resourceType` a neighbour may buy from this city in one purchase.
+        """Most units of `resourceType` a neighbour could buy from this city, looking at that type alone.
 
         Only the board's starting resource and brown/grey cards can be bought (forum, caravansery and
         wonder stages produce resources for their owner only). `self.resource` holds exactly those fixed
         resources, plus one unit per brown/grey "choose one" card that can produce the type.
+        A "choose one" card is counted for every type it can make, so this is an upper bound per type;
+        `neighbourCost` makes sure each such card is sold only once in a purchase.
         """
         amount = self.resource[resourceType]
         for card in self.choosecard:
@@ -119,7 +121,8 @@ class Player:
         return self.tradableAmount(resourceType) > 0
 
     def checkLeftRight(self, amount, resourceType):
-        """Cheapest way to buy `amount` units of `resourceType` from the neighbours.
+        """Cheapest way to buy `amount` units of `resourceType` from the neighbours (one resource type only;
+        a purchase of several types goes through `neighbourCost`).
 
         Returns (leftCost, rightCost), or None if the neighbours cannot supply that many.
         Buys from the cheaper neighbour first (left on ties) and splits across both when needed.
@@ -137,6 +140,66 @@ class Player:
             fromRight = min(amount, rightHave)
             fromLeft = amount - fromRight
         return fromLeft * leftPrice, fromRight * rightPrice
+
+    def neighbourCost(self, remainArr):
+        """Cheapest (leftCost, rightCost) to buy every Resource in `remainArr` from the neighbours, or None.
+
+        A neighbour sells its fixed brown/grey/starting units plus ONE unit per brown/grey "choose one" card,
+        so a Clay Pit (clay or ore) can supply clay or ore in a purchase, not both. Every way of using those
+        cards is tried; whatever is still missing is bought from fixed production, cheaper neighbour first
+        (left on ties).
+        """
+        need = {}
+        for res in remainArr:
+            if res.amount > 0:
+                need[res.resource] = need.get(res.resource, 0) + res.amount
+        if not need:
+            return 0, 0
+        cards = []  # (side, options): side 0 = left, 1 = right
+        for side, neighbour in ((0, self.left), (1, self.right)):
+            for card in neighbour.choosecard:
+                if card.color in TRADABLE_COLORS:
+                    options = [c["type"] for c in card.getResource["resource"] if c["type"] in need]
+                    if options:
+                        cards.append((side, options))
+        prices = (self.westTradePrices, self.eastTradePrices)
+        best = [None]
+
+        def buyFixed(cost):
+            cost = list(cost)
+            for resourceType, amount in need.items():
+                if amount <= 0:
+                    continue
+                order = (0, 1) if prices[0][resourceType] <= prices[1][resourceType] else (1, 0)
+                for side in order:
+                    neighbour = self.left if side == 0 else self.right
+                    take = min(amount, neighbour.resource[resourceType])
+                    cost[side] += take * prices[side][resourceType]
+                    amount -= take
+                if amount > 0:
+                    return None
+            return cost
+
+        def search(i, cost):
+            if best[0] is not None and cost[0] + cost[1] >= best[0][0] + best[0][1]:
+                return
+            if i == len(cards):
+                total = buyFixed(cost)
+                if total is not None and (best[0] is None or total[0] + total[1] < best[0][0] + best[0][1]):
+                    best[0] = (total[0], total[1])
+                return
+            side, options = cards[i]
+            for resourceType in options:
+                if need[resourceType] > 0:
+                    need[resourceType] -= 1
+                    bought = list(cost)
+                    bought[side] += prices[side][resourceType]
+                    search(i + 1, bought)
+                    need[resourceType] += 1
+            search(i + 1, cost)  # or don't buy from this card
+
+        search(0, [0, 0])
+        return best[0]
 
     def addiResComp(self, targetArr, curResArr):
         """Resources still missing from `targetArr` after using `curResArr` (does not mutate inputs)."""
@@ -163,16 +226,10 @@ class Player:
         while queue:
             node = queue.popleft()
             remainArr = self.addiResComp(targetArray, node.accuArr)
-            left = 0
-            right = 0
-            feasible = True
-            for remain in remainArr:
-                cost = self.checkLeftRight(remain.amount, remain.resource)
-                if cost is None:
-                    feasible = False
-                    break
-                left += cost[0]
-                right += cost[1]
+            cost = self.neighbourCost(remainArr)
+            feasible = cost is not None
+            if feasible:
+                left, right = cost
             if feasible and (best is None or left + right < best[0] + best[1]):
                 best = (left, right)
                 if left + right == 0:
